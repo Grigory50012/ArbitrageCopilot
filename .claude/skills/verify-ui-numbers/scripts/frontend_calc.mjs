@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 
 const [repoRoot, inputPath] = process.argv.slice(2);
-const web = join(repoRoot, "frontend/FundingMonitor.Web/src/features");
+const web = join(repoRoot, "frontend/ArbitrageCopilot.Web/src/features");
 const { calculateAprStats } = await import(pathToFileURL(join(web, "historical-rates/aprStats.ts")).href);
 const { splitSpecialRates } = await import(pathToFileURL(join(web, "historical-rates/historyChartModel.ts")).href);
 const { orientShortFirst, pairSignals } = await import(pathToFileURL(join(web, "arbitrage/arbitrageTableModel.ts")).href);

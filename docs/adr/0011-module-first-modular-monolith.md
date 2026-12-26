@@ -5,7 +5,7 @@
 
 ## Контекст
 
-Backend FundingMonitor разделён на проекты `Core`, `Application`, `Infrastructure` и `Api`. По мере развития сбор текущих и исторических ставок превратился в два самостоятельных бизнес-процесса, но связанные с ними классы были распределены по общим техническим каталогам `Entities`, `Services`, `Repositories` и `Controllers`. Навигация по коду стала сложнее.
+Backend ArbitrageCopilot разделён на проекты `Core`, `Application`, `Infrastructure` и `Api`. По мере развития сбор текущих и исторических ставок превратился в два самостоятельных бизнес-процесса, но связанные с ними классы были распределены по общим техническим каталогам `Entities`, `Services`, `Repositories` и `Controllers`. Навигация по коду стала сложнее.
 
 Разделение на микросервисы не требуется: приложение развёртывается как один процесс, использует одну PostgreSQL database и единый HTTP API.
 
@@ -15,7 +15,7 @@ Backend FundingMonitor разделён на проекты `Core`, `Application
 
 - `CurrentRates` — текущие ставки, staleness, обнаружение изменений и арбитраж;
 - `HistoricalRates` — исторический сбор, RabbitMQ consumers, retry/DLQ, хранение истории и APR;
-- `Shared` — общие exchange contracts и clients, `FundingMonitorDbContext` и общая HTTP infrastructure.
+- `Shared` — общие exchange contracts и clients, `ArbitrageCopilotDbContext` и общая HTTP infrastructure.
 
 Каждый модуль имеет собственный namespace и собственную точку регистрации зависимостей. `Program.cs` явно собирает `Shared`, `CurrentRates` и `HistoricalRates`.
 
@@ -35,7 +35,7 @@ Backend FundingMonitor разделён на проекты `Core`, `Application
 Недостатки:
 
 - границы каталогов не обеспечивают полную compile-time isolation;
-- общий `FundingMonitorDbContext` и exchange clients остаются точками совместного использования;
+- общий `ArbitrageCopilotDbContext` и exchange clients остаются точками совместного использования;
 - правила зависимостей требуется защищать архитектурными тестами и code review.
 
 ## Альтернативы

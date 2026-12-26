@@ -1,9 +1,9 @@
-using FundingMonitor.CurrentMarketData.CollectCurrentMarketData;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.CollectCurrentMarketData;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 
-namespace FundingMonitor.CurrentMarketData.CheckHealth;
+namespace ArbitrageCopilot.CurrentMarketData.CheckHealth;
 
 /// <summary>
 /// Reports whether every supported exchange has fresh quotes. A missing exchange degrades the service:

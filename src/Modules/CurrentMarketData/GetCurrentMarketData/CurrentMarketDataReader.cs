@@ -1,8 +1,8 @@
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.CurrentMarketData.GetCurrentMarketData;
+namespace ArbitrageCopilot.CurrentMarketData.GetCurrentMarketData;
 
 internal sealed class CurrentMarketDataReader(CurrentMarketDataStore store) : ICurrentMarketDataModule
 {

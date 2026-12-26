@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 
-namespace FundingMonitor.CoinIcons.CoinMarketCap;
+namespace ArbitrageCopilot.CoinIcons.CoinMarketCap;
 
 /// <summary>
 /// The CoinMarketCap asset map (ticker → id), reloaded once a day and saved next to the icons. A map of any age is

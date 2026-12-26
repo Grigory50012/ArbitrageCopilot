@@ -1,6 +1,6 @@
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.HistoricalRates.Persistence;
+namespace ArbitrageCopilot.HistoricalRates.Persistence;
 
 /// <summary>
 /// Funding payments with a funding time in [From, Until]; an omitted bound leaves that side open.

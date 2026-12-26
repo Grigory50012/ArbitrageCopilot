@@ -27,11 +27,11 @@ flowchart LR
 | `GetOrderBook` | Стакан заявок одного символа по запросу |
 | `Gateways` | Общие части шлюзов; классификация сбоев и причина для журнала — `ExchangeFailure` |
 
-Три среза находятся в проекте `FundingMonitor.ExchangeIntegration`. `ApiHost` подключает этот проект через `AddExchangeIntegrationModule`. `CurrentMarketData` и `HistoricalRates` ссылаются на отдельный `FundingMonitor.ExchangeIntegration.Contracts`. Шлюзы и клиенты SDK регистрируются в проекте реализации. Для неподдерживаемой биржи маршрутизация возвращает ошибку `Exchange.NotSupported`.
+Три среза находятся в проекте `ArbitrageCopilot.ExchangeIntegration`. `ApiHost` подключает этот проект через `AddExchangeIntegrationModule`. `CurrentMarketData` и `HistoricalRates` ссылаются на отдельный `ArbitrageCopilot.ExchangeIntegration.Contracts`. Шлюзы и клиенты SDK регистрируются в проекте реализации. Для неподдерживаемой биржи маршрутизация возвращает ошибку `Exchange.NotSupported`.
 
 При регистрации каждый REST-клиент задаёт своё окружение. Общие настройки HTTP, синхронизации времени, лимитера, кэша и диагностики задаёт `CreateRestOptions` на базе `RestExchangeOptions` из SDK.
 
-У каждой биржи один `partial`-класс в namespace `FundingMonitor.ExchangeIntegration.Gateways`. Части класса лежат в подпапках `Gateways` соответствующих срезов.
+У каждой биржи один `partial`-класс в namespace `ArbitrageCopilot.ExchangeIntegration.Gateways`. Части класса лежат в подпапках `Gateways` соответствующих срезов.
 
 Чтобы добавить биржу, опишите её в `ExchangeCatalog` и зарегистрируйте клиент SDK и шлюз в `AddExchangeIntegrationModule`. В каталоге задаются имя биржи, формат USDT-символа и торговая ссылка. Разбор ответов и кодов ошибок конкретного API находится в шлюзе. Сборщик текущих ставок и HTTP-фильтры берут список бирж из каталога через `ExchangeId`; цикл истории берёт биржи из активных котировок. Тест регистрации проверяет, что каждой бирже каталога соответствует один шлюз.
 
@@ -162,15 +162,15 @@ Binance и OKX используют прямые методы SDK с обеим�
 
 ## Основные файлы и проверки
 
-- [Публичный контракт](../../../src/Modules/ExchangeIntegration/FundingMonitor.ExchangeIntegration.Contracts/IExchangeMarketDataModule.cs)
+- [Публичный контракт](../../../src/Modules/ExchangeIntegration/ArbitrageCopilot.ExchangeIntegration.Contracts/IExchangeMarketDataModule.cs)
 - [Регистрация модуля](../../../src/Modules/ExchangeIntegration/ExchangeIntegrationModule.cs)
 - [Маршрутизация текущих и исторических ставок](../../../src/Modules/ExchangeIntegration/ExchangeMarketDataModule.cs)
 - Запросы текущих ставок по биржам — [Binance](../../../src/Modules/ExchangeIntegration/GetCurrentRates/Gateways/BinanceExchangeGateway.CurrentRates.cs), [Bybit](../../../src/Modules/ExchangeIntegration/GetCurrentRates/Gateways/BybitExchangeGateway.CurrentRates.cs), [OKX](../../../src/Modules/ExchangeIntegration/GetCurrentRates/Gateways/OkxExchangeGateway.CurrentRates.cs).
 - Запросы истории по биржам — [Binance](../../../src/Modules/ExchangeIntegration/GetHistoricalRates/Gateways/BinanceExchangeGateway.HistoricalRates.cs), [Bybit](../../../src/Modules/ExchangeIntegration/GetHistoricalRates/Gateways/BybitExchangeGateway.HistoricalRates.cs), [OKX](../../../src/Modules/ExchangeIntegration/GetHistoricalRates/Gateways/OkxExchangeGateway.HistoricalRates.cs).
 - Запросы стакана по биржам — [Binance](../../../src/Modules/ExchangeIntegration/GetOrderBook/Gateways/BinanceExchangeGateway.OrderBook.cs), [Bybit](../../../src/Modules/ExchangeIntegration/GetOrderBook/Gateways/BybitExchangeGateway.OrderBook.cs), [OKX](../../../src/Modules/ExchangeIntegration/GetOrderBook/Gateways/OkxExchangeGateway.OrderBook.cs) (перевод контрактов в монеты).
 - [Общая часть шлюзов](../../../src/Modules/ExchangeIntegration/Gateways/BaseExchangeGateway.cs) и [классификация ошибок](../../../src/Modules/ExchangeIntegration/Gateways/ExchangeFailure.cs)
-- [Каталог бирж, форматы символов и торговые ссылки](../../../src/FundingMonitor.SharedKernel/ExchangeCatalog.cs)
-- [Unit tests](../../../tests/FundingMonitor.ExchangeIntegration.UnitTests/ExchangeMarketDataModuleTests.cs) и [gateway integration tests](../../../tests/FundingMonitor.ExchangeIntegration.IntegrationTests/Gateways)
+- [Каталог бирж, форматы символов и торговые ссылки](../../../src/ArbitrageCopilot.SharedKernel/ExchangeCatalog.cs)
+- [Unit tests](../../../tests/ArbitrageCopilot.ExchangeIntegration.UnitTests/ExchangeMarketDataModuleTests.cs) и [gateway integration tests](../../../tests/ArbitrageCopilot.ExchangeIntegration.IntegrationTests/Gateways)
 
 Особенности API каждой биржи, проверенные на живых данных, собраны в [Особенностях бирж](../../exchanges/index.md).
 

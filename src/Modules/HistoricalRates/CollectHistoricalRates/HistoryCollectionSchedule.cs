@@ -1,8 +1,8 @@
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.HistoricalRates.Persistence;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.HistoricalRates.Persistence;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.HistoricalRates.CollectHistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates.CollectHistoricalRates;
 
 /// <summary>What is left to do with a contract after its last payment was asked for together with the others.</summary>
 internal enum BulkOutcome

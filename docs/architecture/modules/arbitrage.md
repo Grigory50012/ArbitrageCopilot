@@ -1,6 +1,6 @@
 # Arbitrage
 
-Модуль рассчитывает межбиржевые возможности на основе котировок `ICurrentMarketDataModule` и прошлых выплат `IHistoricalRatesModule`. `ApiHost` подключает проект `FundingMonitor.Arbitrage` через `AddArbitrageModule`.
+Модуль рассчитывает межбиржевые возможности на основе котировок `ICurrentMarketDataModule` и прошлых выплат `IHistoricalRatesModule`. `ApiHost` подключает проект `ArbitrageCopilot.Arbitrage` через `AddArbitrageModule`.
 
 ## Снимок арбитража
 
@@ -83,4 +83,4 @@ flowchart LR
 - [Спред по прошлым выплатам](../../../src/Modules/Arbitrage/FundingHistory/HistoricalSpreadCalculator.cs) · [кэш истории](../../../src/Modules/Arbitrage/FundingHistory/FundingHistoryCache.cs) · [фоновая загрузка](../../../src/Modules/Arbitrage/FundingHistory/FundingHistoryRefreshService.cs)
 - [Расчёт фьючерсов](../../../src/Modules/Arbitrage/GetFuturesArbitrage/GetFuturesArbitrageHandler.cs)
 - [Список монет](../../../src/Modules/Arbitrage/GetArbitrageCoins/GetArbitrageCoinsHandler.cs)
-- [Тесты модуля](../../../tests/FundingMonitor.Arbitrage.UnitTests) (папки повторяют срезы) · [тесты эндпоинтов](../../../tests/FundingMonitor.ApiHost.IntegrationTests/Endpoints/Arbitrage/GetArbitrageTests.cs)
+- [Тесты модуля](../../../tests/ArbitrageCopilot.Arbitrage.UnitTests) (папки повторяют срезы) · [тесты эндпоинтов](../../../tests/ArbitrageCopilot.ApiHost.IntegrationTests/Endpoints/Arbitrage/GetArbitrageTests.cs)

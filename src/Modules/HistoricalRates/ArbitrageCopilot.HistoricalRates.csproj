@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <DefaultItemExcludes>$(DefaultItemExcludes);ArbitrageCopilot.HistoricalRates.Contracts/**</DefaultItemExcludes>
+    </PropertyGroup>
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="ArbitrageCopilot.HistoricalRates.Contracts\ArbitrageCopilot.HistoricalRates.Contracts.csproj"/>
+        <ProjectReference Include="..\CurrentMarketData\ArbitrageCopilot.CurrentMarketData.Contracts\ArbitrageCopilot.CurrentMarketData.Contracts.csproj"/>
+        <ProjectReference Include="..\ExchangeIntegration\ArbitrageCopilot.ExchangeIntegration.Contracts\ArbitrageCopilot.ExchangeIntegration.Contracts.csproj"/>
+        <ProjectReference Include="..\..\ArbitrageCopilot.SharedKernel\ArbitrageCopilot.SharedKernel.csproj"/>
+    </ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-namespace FundingMonitor.CoinIcons;
+namespace ArbitrageCopilot.CoinIcons;
 
 /// <summary>The cache folder: the saved CoinMarketCap map and the icons by asset id.</summary>
 internal sealed class CoinIconFiles(string directory, TimeProvider time)

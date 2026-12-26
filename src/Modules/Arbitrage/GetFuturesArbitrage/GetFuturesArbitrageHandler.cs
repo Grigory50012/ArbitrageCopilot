@@ -1,7 +1,7 @@
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.Arbitrage.GetFuturesArbitrage;
+namespace ArbitrageCopilot.Arbitrage.GetFuturesArbitrage;
 
 /// <summary>A futures opportunity of the snapshot with its response row, built once per snapshot.</summary>
 internal sealed record FuturesArbitrageEntry(ArbitragePair Pair, FuturesArbitrageDto Dto);

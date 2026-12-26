@@ -1,6 +1,6 @@
 # Positions
 
-Модуль хранит арбитражные позиции, которые пользователь заносит сам ([ADR 0018](../../adr/0018-manual-positions-module.md)). `ApiHost` подключает проект `FundingMonitor.Positions` через `AddPositionsModule`, `DatabaseMigrator` — через `AddPositionsPersistence`. На другие модули он не ссылается: позицию и рыночные данные соединяет фронтенд. Позицию в её направлении он получает из `GET /api/v1/Arbitrage/funding/pair` ([Arbitrage](arbitrage.md#getfundingpair)).
+Модуль хранит арбитражные позиции, которые пользователь заносит сам ([ADR 0018](../../adr/0018-manual-positions-module.md)). `ApiHost` подключает проект `ArbitrageCopilot.Positions` через `AddPositionsModule`, `DatabaseMigrator` — через `AddPositionsPersistence`. На другие модули он не ссылается: позицию и рыночные данные соединяет фронтенд. Позицию в её направлении он получает из `GET /api/v1/Arbitrage/funding/pair` ([Arbitrage](arbitrage.md#getfundingpair)).
 
 ## Позиция
 
@@ -31,4 +31,4 @@
 
 - [HTTP-вход и проверка](../../../src/Modules/Positions/PositionsController.cs) · [DTO](../../../src/Modules/Positions/PositionDto.cs)
 - [DbContext](../../../src/Modules/Positions/Persistence/PositionsDbContext.cs) · [репозиторий](../../../src/Modules/Positions/Persistence/PositionsRepository.cs) · [миграции](../../../src/Modules/Positions/Persistence/Migrations)
-- [Тесты эндпоинтов](../../../tests/FundingMonitor.ApiHost.IntegrationTests/Endpoints/Positions/PositionsTests.cs)
+- [Тесты эндпоинтов](../../../tests/ArbitrageCopilot.ApiHost.IntegrationTests/Endpoints/Positions/PositionsTests.cs)

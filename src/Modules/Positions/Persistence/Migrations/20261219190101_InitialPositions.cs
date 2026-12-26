@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace FundingMonitor.Positions.Persistence.Migrations
+namespace ArbitrageCopilot.Positions.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class InitialPositions : Migration

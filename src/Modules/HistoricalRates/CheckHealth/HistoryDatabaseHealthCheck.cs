@@ -1,8 +1,8 @@
-using FundingMonitor.HistoricalRates.Persistence;
+using ArbitrageCopilot.HistoricalRates.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
-namespace FundingMonitor.HistoricalRates.CheckHealth;
+namespace ArbitrageCopilot.HistoricalRates.CheckHealth;
 
 /// <summary>Reports whether the history database answers; without it history is neither stored nor served.</summary>
 internal sealed class HistoryDatabaseHealthCheck(HistoricalRatesDbContext dbContext) : IHealthCheck

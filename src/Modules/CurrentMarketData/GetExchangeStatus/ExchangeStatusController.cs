@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace FundingMonitor.CurrentMarketData.GetExchangeStatus;
+namespace ArbitrageCopilot.CurrentMarketData.GetExchangeStatus;
 
 [ApiController]
 [Route("api/v1/[controller]")]

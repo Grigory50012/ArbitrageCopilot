@@ -1,10 +1,10 @@
-using FundingMonitor.Positions.Persistence;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.Positions.Persistence;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace FundingMonitor.Positions;
+namespace ArbitrageCopilot.Positions;
 
 /// <summary>Arbitrage positions entered by the user (ADR 0018).</summary>
 [ApiController]

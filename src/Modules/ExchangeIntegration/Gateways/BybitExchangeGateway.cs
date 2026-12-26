@@ -1,8 +1,8 @@
 using Bybit.Net.Clients;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Logging;
 
-namespace FundingMonitor.ExchangeIntegration.Gateways;
+namespace ArbitrageCopilot.ExchangeIntegration.Gateways;
 
 internal sealed partial class BybitExchangeGateway : BaseExchangeGateway
 {

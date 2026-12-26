@@ -1,6 +1,6 @@
 # CoinIcons
 
-Модуль отдаёт иконки монет для таблиц. `ApiHost` подключает проект `FundingMonitor.CoinIcons` через `AddCoinIconsModule`. На другие модули он не ссылается и базы не использует: иконку монеты фронтенд запрашивает сам, передавая тип актива пары.
+Модуль отдаёт иконки монет для таблиц. `ApiHost` подключает проект `ArbitrageCopilot.CoinIcons` через `AddCoinIconsModule`. На другие модули он не ссылается и базы не использует: иконку монеты фронтенд запрашивает сам, передавая тип актива пары.
 
 ## Источник
 
@@ -28,7 +28,7 @@
 
 ## Кеш
 
-`CoinIconStore` (singleton) хранит иконки на диске — `CoinIcons:CacheDirectory`, по умолчанию `<LocalApplicationData>/FundingMonitor/coin-icons` (на macOS `~/Library/Application Support/FundingMonitor/coin-icons`); все иконки таблицы занимают около 2 МБ.
+`CoinIconStore` (singleton) хранит иконки на диске — `CoinIcons:CacheDirectory`, по умолчанию `<LocalApplicationData>/ArbitrageCopilot/coin-icons` (на macOS `~/Library/Application Support/ArbitrageCopilot/coin-icons`); все иконки таблицы занимают около 2 МБ.
 
 - **Карта** (`CoinMarketCapMap`) хранится в `coinmarketcap-map-v2.json` (версия в имени: карта, сохранённая без неотслеживаемых записей, не используется) и обновляется раз в сутки в фоне. Пока идёт обновление, работает прежняя карта любого возраста: id активов не меняются. До 2026-12-26 запросы ждали обновления, до 5,5 с. Ждать приходится только самую первую загрузку, когда на диске ничего нет. После неудачи повтор — не раньше чем через 5 минут. Если карту не удалось сохранить, она работает до перезапуска.
 - **Иконка** `{id}.png` скачивается один раз (одновременные запросы ждут одну загрузку). Через 30 дней она обновляется в фоне, а до этого отдаётся прежний файл. Сбой скачивания повторяется через 5 минут, актив без иконки спрашивается снова через сутки.
@@ -42,4 +42,4 @@
 ## Где смотреть код
 
 - [HTTP-вход](../../../src/Modules/CoinIcons/CoinIconsController.cs) · [выбор актива](../../../src/Modules/CoinIcons/CoinIconResolver.cs) · [кеш иконок](../../../src/Modules/CoinIcons/CoinIconStore.cs) · [карта активов](../../../src/Modules/CoinIcons/CoinMarketCap/CoinMarketCapMap.cs) · [клиент CoinMarketCap](../../../src/Modules/CoinIcons/CoinMarketCap/CoinMarketCapClient.cs)
-- [Тесты модуля](../../../tests/FundingMonitor.CoinIcons.UnitTests) · [тесты эндпоинта](../../../tests/FundingMonitor.ApiHost.IntegrationTests/Endpoints/CoinIcons/GetCoinIconTests.cs)
+- [Тесты модуля](../../../tests/ArbitrageCopilot.CoinIcons.UnitTests) · [тесты эндпоинта](../../../tests/ArbitrageCopilot.ApiHost.IntegrationTests/Endpoints/CoinIcons/GetCoinIconTests.cs)

@@ -1,8 +1,8 @@
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.HistoricalRates.Persistence;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.HistoricalRates.Persistence;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.HistoricalRates.CollectHistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates.CollectHistoricalRates;
 
 internal sealed class HistoricalRatesCollector(
     IExchangeMarketDataModule exchangeMarketData,

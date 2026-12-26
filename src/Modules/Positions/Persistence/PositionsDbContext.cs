@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace FundingMonitor.Positions.Persistence;
+namespace ArbitrageCopilot.Positions.Persistence;
 
 public sealed class PositionsDbContext(DbContextOptions<PositionsDbContext> options) : DbContext(options)
 {

@@ -1,4 +1,4 @@
-# FundingMonitor — Docker
+# ArbitrageCopilot — Docker
 
 Docker Compose поднимает инфраструктуру; backend и frontend запускаются отдельно.
 
@@ -15,7 +15,7 @@ docker compose up -d --remove-orphans
 docker compose ps
 ```
 
-Контейнер `funding_monitor_db` должен перейти в состояние `healthy`.
+Контейнер `arbitrage_copilot_db` должен перейти в состояние `healthy`.
 
 ## Управление и логи
 
@@ -25,12 +25,12 @@ docker compose logs -f postgres
 docker compose down
 ```
 
-`docker compose down` сохраняет данные. Команда `docker compose down -v` удаляет volume `postgres_data`; использовать её только когда данные действительно больше не нужны.
+Имя проекта Compose задано в файле (`name: arbitragecopilot`), поэтому volume `arbitragecopilot_postgres_data` не зависит от названия папки. `docker compose down` сохраняет данные. Команда `docker compose down -v` удаляет volume `postgres_data`; использовать её только когда данные действительно больше не нужны.
 
 ## PostgreSQL
 
 ```bash
-docker exec -it funding_monitor_db psql -U postgres -d funding_monitor
+docker exec -it arbitrage_copilot_db psql -U postgres -d arbitrage_copilot
 ```
 
 ```sql
@@ -46,11 +46,11 @@ SELECT * FROM historical_rates."__EFMigrationsHistory" ORDER BY "MigrationId" DE
 После готовности Compose из корня репозитория выполните:
 
 ```bash
-dotnet run --project src/FundingMonitor.DatabaseMigrator
-dotnet run --project src/FundingMonitor.ApiHost --no-launch-profile -- --urls http://127.0.0.1:5000 --environment Development
+dotnet run --project src/ArbitrageCopilot.DatabaseMigrator
+dotnet run --project src/ArbitrageCopilot.ApiHost --no-launch-profile -- --urls http://127.0.0.1:5000 --environment Development
 ```
 
-ApiHost запускается только после успешного завершения migrator. Эта команда выбирает HTTP на IPv4 без HTTPS launch profile и подходит для проверки backend отдельно. Для работы с frontend запускайте `dotnet run --project src/FundingMonitor.ApiHost` со стандартным launch profile: dev-прокси Vite обращается напрямую к `https://localhost:5001`. В Development доступны Scalar `/scalar` и OpenAPI `/openapi/v1.json`. Во втором терминале проверьте реальные ответы HTTP-only запуска:
+ApiHost запускается только после успешного завершения migrator. Эта команда выбирает HTTP на IPv4 без HTTPS launch profile и подходит для проверки backend отдельно. Для работы с frontend запускайте `dotnet run --project src/ArbitrageCopilot.ApiHost` со стандартным launch profile: dev-прокси Vite обращается напрямую к `https://localhost:5001`. В Development доступны Scalar `/scalar` и OpenAPI `/openapi/v1.json`. Во втором терминале проверьте реальные ответы HTTP-only запуска:
 
 ```bash
 curl --noproxy "*" http://127.0.0.1:5000/openapi/v1.json
@@ -63,7 +63,7 @@ curl --noproxy "*" http://127.0.0.1:5000/health
 - `history-database` — отвечает ли база истории (`Unhealthy`, если нет);
 - `current-quotes` — есть ли свежие котировки по каждой бирже: `Degraded` в первые секунды после старта и когда одна из бирж не отвечает дольше `DeactivateMissingAfterMinutes`, `Unhealthy`, когда свежих котировок нет ни по одной бирже.
 
-`Healthy` и `Degraded` отвечают HTTP 200, `Unhealthy` — 503. Пример: `{"status":"Degraded","checks":{"current-quotes":{"status":"Degraded","description":"No fresh quotes from OKX for over 5 min."},"history-database":{"status":"Healthy","description":"The history database answers."}}}`. Работу сборщиков показывают логи: первые котировки каждой биржи, сбой и восстановление, итог прохода истории по бирже, когда было что собирать. Frontend запускается командой `npm run dev` из `frontend/FundingMonitor.Web`.
+`Healthy` и `Degraded` отвечают HTTP 200, `Unhealthy` — 503. Пример: `{"status":"Degraded","checks":{"current-quotes":{"status":"Degraded","description":"No fresh quotes from OKX for over 5 min."},"history-database":{"status":"Healthy","description":"The history database answers."}}}`. Работу сборщиков показывают логи: первые котировки каждой биржи, сбой и восстановление, итог прохода истории по бирже, когда было что собирать. Frontend запускается командой `npm run dev` из `frontend/ArbitrageCopilot.Web`.
 
 ## Production
 
@@ -80,12 +80,7 @@ curl --noproxy "*" http://127.0.0.1:5000/health
 
 Запускается ровно один экземпляр ApiHost: текущие котировки и состояние сбора истории хранятся в памяти процесса. При обновлении остановить старый ApiHost, выполнить DatabaseMigrator и запустить новую версию; не запускать старую версию одновременно с миграцией или новой версией.
 
-Версия от 2026-12-08 больше не использует RabbitMQ ([ADR 0014](../adr/0014-history-collection-loop-without-broker.md)). Таблицу `current_rates."OutboxMessages"` удаляет `DatabaseMigrator` вместе со всей schema `current_rates` (см. ниже). Контейнер и volume прежнего брокера новой версии не нужны; после обновления их можно удалить:
-
-```bash
-docker rm -f funding_monitor_rabbitmq
-docker volume rm fundingmonitor_rabbitmq_data
-```
+Версия от 2026-12-08 больше не использует RabbitMQ ([ADR 0014](../adr/0014-history-collection-loop-without-broker.md)). Таблицу `current_rates."OutboxMessages"` удаляет `DatabaseMigrator` вместе со всей schema `current_rates` (см. ниже).
 
 Сообщения, оставшиеся в очередях, терять не жалко: первый проход сбора истории сам соберёт всё, чего не хватает.
 
@@ -95,4 +90,4 @@ docker volume rm fundingmonitor_rabbitmq_data
 
 ApiHost не применяет миграции. После удаления схем остановите backend, запустите DatabaseMigrator, затем ApiHost. Мигратор создаёт актуальные таблицы, но не восстанавливает удалённые данные.
 
-Frontend запускается командой npm run dev из frontend/FundingMonitor.Web. Открывайте http://127.0.0.1:5173 — Vite привязан к IPv4. При отказе подключения проверьте адрес и порт в выводе Vite.
+Frontend запускается командой npm run dev из frontend/ArbitrageCopilot.Web. Открывайте http://127.0.0.1:5173 — Vite привязан к IPv4. При отказе подключения проверьте адрес и порт в выводе Vite.

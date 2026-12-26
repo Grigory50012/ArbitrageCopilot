@@ -6,7 +6,7 @@ updated: 2026-12-26
 
 # Описание проекта
 
-FundingMonitor отслеживает funding rates на криптовалютных биржах и помогает находить возможности для funding arbitrage.
+ArbitrageCopilot отслеживает funding rates на криптовалютных биржах и помогает находить возможности для funding arbitrage.
 
 ## Цели
 

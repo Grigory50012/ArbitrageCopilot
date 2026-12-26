@@ -1,7 +1,7 @@
-using FundingMonitor.Arbitrage.FundingHistory;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.Arbitrage.FundingHistory;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.Arbitrage.GetFundingArbitrage;
+namespace ArbitrageCopilot.Arbitrage.GetFundingArbitrage;
 
 /// <summary>A funding opportunity of the snapshot with its response row, built once per snapshot.</summary>
 internal sealed record FundingArbitrageEntry(FundingArbitrageOpportunity Opportunity, FundingArbitrageDto Dto);

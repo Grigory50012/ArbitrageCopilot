@@ -1,9 +1,9 @@
-using FundingMonitor.CoinIcons.CoinMarketCap;
+using ArbitrageCopilot.CoinIcons.CoinMarketCap;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace FundingMonitor.CoinIcons;
+namespace ArbitrageCopilot.CoinIcons;
 
 /// <summary>Coin icons for the tables, from CoinMarketCap through a disk cache. Depends on no other module.</summary>
 public static class CoinIconsModule
@@ -17,7 +17,7 @@ public static class CoinIconsModule
             services.AddHttpClient(CoinMarketCapClient.HttpClientName, client =>
             {
                 client.Timeout = TimeSpan.FromSeconds(10);
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("FundingMonitor");
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("ArbitrageCopilot");
             });
             services.AddSingleton<CoinIconStore>();
             services.AddControllers().AddApplicationPart(typeof(CoinIconsController).Assembly);

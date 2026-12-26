@@ -3,7 +3,7 @@
 **Статус**: Принято  
 **Дата**: 2026-06-14
 
-> **Обновление 2026-12-09.** EF Core и PostgreSQL остаются, детали ниже устарели. В базе только история выплат (schema `historical_rates`, `HistoricalRatesDbContext`; с 2026-12-19 — ещё schema `positions`, [ADR 0018](0018-manual-positions-module.md)), текущие котировки хранятся в памяти ([ADR 0015](0015-current-market-data-in-memory.md)). Единого `FundingMonitorDbContext` нет: у модуля свой DbContext ([ADR 0012](0012-strict-modular-monolith.md)). `EFCore.BulkExtensions` не используется, пакетная запись — параметризованный `INSERT … ON CONFLICT`. Миграции применяет только `DatabaseMigrator`. Актуальная схема — в [database-schema.md](../database-schema.md). Ниже сохранено исходное решение.
+> **Обновление 2026-12-09.** EF Core и PostgreSQL остаются, детали ниже устарели. В базе только история выплат (schema `historical_rates`, `HistoricalRatesDbContext`; с 2026-12-19 — ещё schema `positions`, [ADR 0018](0018-manual-positions-module.md)), текущие котировки хранятся в памяти ([ADR 0015](0015-current-market-data-in-memory.md)). Единого `ArbitrageCopilotDbContext` нет: у модуля свой DbContext ([ADR 0012](0012-strict-modular-monolith.md)). `EFCore.BulkExtensions` не используется, пакетная запись — параметризованный `INSERT … ON CONFLICT`. Миграции применяет только `DatabaseMigrator`. Актуальная схема — в [database-schema.md](../database-schema.md). Ниже сохранено исходное решение.
 
 ## Контекст
 
@@ -19,7 +19,7 @@
 **Entity Framework Core 10 + PostgreSQL 17** с провайдером `Npgsql.EntityFrameworkCore.PostgreSQL`.
 
 Особенности реализации:
-- `FundingMonitorDbContext` с двумя `DbSet`: `CurrentFundingRate`, `HistoricalFundingRate`
+- `ArbitrageCopilotDbContext` с двумя `DbSet`: `CurrentFundingRate`, `HistoricalFundingRate`
 - **Bulk Extensions** (`EFCore.BulkExtensions`) для `BulkInsertOrUpdateAsync` и `BulkInsertAsync` — критично для производительности при 1000+ записей за цикл
 - Surrogate PK `Id` и unique business key `(NormalizedSymbol, Exchange)` для current; составной PK `(Exchange, NormalizedSymbol, FundingTime)` для history
 - Индексы: по `Symbol`, `FundingTime`, `Exchange` для быстрых выборок

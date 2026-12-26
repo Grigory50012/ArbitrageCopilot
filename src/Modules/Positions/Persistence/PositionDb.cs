@@ -1,4 +1,4 @@
-namespace FundingMonitor.Positions.Persistence;
+namespace ArbitrageCopilot.Positions.Persistence;
 
 /// <summary>
 /// An arbitrage position entered by the user: two legs of one coin on different exchanges. Quantities

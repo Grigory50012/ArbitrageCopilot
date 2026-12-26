@@ -1,11 +1,11 @@
-using FundingMonitor.Arbitrage.FundingHistory;
-using FundingMonitor.Arbitrage.GetFundingArbitrage;
-using FundingMonitor.Arbitrage.GetFuturesArbitrage;
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.Arbitrage.FundingHistory;
+using ArbitrageCopilot.Arbitrage.GetFundingArbitrage;
+using ArbitrageCopilot.Arbitrage.GetFuturesArbitrage;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Options;
 
-namespace FundingMonitor.Arbitrage;
+namespace ArbitrageCopilot.Arbitrage;
 
 /// <summary>
 /// Everything the arbitrage endpoints show, computed without user filters for one version of the quotes

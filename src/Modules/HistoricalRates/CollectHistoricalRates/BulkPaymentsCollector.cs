@@ -1,8 +1,8 @@
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.HistoricalRates.Persistence;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.HistoricalRates.Persistence;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.HistoricalRates.CollectHistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates.CollectHistoricalRates;
 
 /// <summary>Stores the last payments of many contracts with one request, on exchanges that have it.</summary>
 internal sealed class BulkPaymentsCollector(

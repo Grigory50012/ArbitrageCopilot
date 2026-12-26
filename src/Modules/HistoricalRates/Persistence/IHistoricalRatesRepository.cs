@@ -1,4 +1,4 @@
-namespace FundingMonitor.HistoricalRates.Persistence;
+namespace ArbitrageCopilot.HistoricalRates.Persistence;
 
 public interface IHistoricalRatesRepository
 {

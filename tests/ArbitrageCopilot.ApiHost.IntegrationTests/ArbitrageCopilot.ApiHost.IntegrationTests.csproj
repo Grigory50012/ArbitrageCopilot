@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Respawn" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ArbitrageCopilot.ApiHost\ArbitrageCopilot.ApiHost.csproj" />
+    <ProjectReference Include="..\..\src\ArbitrageCopilot.DatabaseMigrator\ArbitrageCopilot.DatabaseMigrator.csproj" />
+  </ItemGroup>
+</Project>

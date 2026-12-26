@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace FundingMonitor.CurrentMarketData.GetOrderBook;
+namespace ArbitrageCopilot.CurrentMarketData.GetOrderBook;
 
 /// <summary>
 /// Reads an order book from the exchange only when asked and keeps it for a second, so several open

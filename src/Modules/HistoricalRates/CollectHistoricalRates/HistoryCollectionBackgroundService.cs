@@ -1,13 +1,13 @@
 using System.Diagnostics;
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.HistoricalRates.Persistence;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.HistoricalRates.Persistence;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace FundingMonitor.HistoricalRates.CollectHistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates.CollectHistoricalRates;
 
 /// <summary>
 /// Every few seconds reads the active contracts and collects the history of those whose latest

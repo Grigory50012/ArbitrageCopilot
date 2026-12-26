@@ -3,12 +3,12 @@
 **Статус**: Принято
 **Дата**: 2026-09-06
 
-Доставка уточнена [ADR 0013](0013-simple-outbox-without-inbox.md): Inbox и lease Outbox удалены; текущий поток использует атомарный upsert истории и один экземпляр backend. Описание ниже сохраняет исходное решение. С 2026-12-08 брокер, Outbox и проект `FundingMonitor.Messaging` удалены ([ADR 0014](0014-history-collection-loop-without-broker.md)): `HistoricalRates` читает активные контракты через `CurrentMarketData.Contracts`. С 2026-12-09 `CurrentMarketData` хранит котировки в памяти и schema `current_rates` удалена ([ADR 0015](0015-current-market-data-in-memory.md)). С 2026-12-09 `Arbitrage` считает пары один раз на обновление котировок, а не на каждый запрос ([ADR 0016](0016-arbitrage-computed-once-per-quotes.md)). Абзацы ниже с датами описывают состояние модулей на ту дату; текущее устройство — в [архитектуре](../architecture/index.md).
+Доставка уточнена [ADR 0013](0013-simple-outbox-without-inbox.md): Inbox и lease Outbox удалены; текущий поток использует атомарный upsert истории и один экземпляр backend. Описание ниже сохраняет исходное решение. С 2026-12-08 брокер, Outbox и проект `ArbitrageCopilot.Messaging` удалены ([ADR 0014](0014-history-collection-loop-without-broker.md)): `HistoricalRates` читает активные контракты через `CurrentMarketData.Contracts`. С 2026-12-09 `CurrentMarketData` хранит котировки в памяти и schema `current_rates` удалена ([ADR 0015](0015-current-market-data-in-memory.md)). С 2026-12-09 `Arbitrage` считает пары один раз на обновление котировок, а не на каждый запрос ([ADR 0016](0016-arbitrage-computed-once-per-quotes.md)). Абзацы ниже с датами описывают состояние модулей на ту дату; текущее устройство — в [архитектуре](../architecture/index.md).
 **Заменяет**: [ADR 0011](0011-module-first-modular-monolith.md)
 
 ## Контекст
 
-ADR 0011 сгруппировал backend-код по `CurrentRates` и `HistoricalRates` внутри общих проектов `Core`, `Application`, `Infrastructure` и `Api`. Это улучшило навигацию, но не создало compile-time isolation: модули продолжают использовать общий `FundingMonitorDbContext`, общие exchange clients и публично доступные внутренние типы.
+ADR 0011 сгруппировал backend-код по `CurrentRates` и `HistoricalRates` внутри общих проектов `Core`, `Application`, `Infrastructure` и `Api`. Это улучшило навигацию, но не создало compile-time isolation: модули продолжают использовать общий `ArbitrageCopilotDbContext`, общие exchange clients и публично доступные внутренние типы.
 
 Проект ожидает дальнейшее развитие арбитража, интеграций с биржами и процессов сбора. Пока development-данные можно пересоздать, строгие границы дешевле ввести до роста количества use cases и межмодульных зависимостей.
 
@@ -33,9 +33,9 @@ Backend остаётся одним deployable приложением, но ра
 
 Межмодульные ссылки разрешены только на согласованные проекты `Contracts`. Правило защищается `ProjectReference` и архитектурными тестами.
 
-`FundingMonitor.SharedKernel` содержит только стабильные общие domain primitives. Техническая RabbitMQ-механика размещается отдельно в `FundingMonitor.Messaging` и не содержит business contracts.
+`ArbitrageCopilot.SharedKernel` содержит только стабильные общие domain primitives. Техническая RabbitMQ-механика размещается отдельно в `ArbitrageCopilot.Messaging` и не содержит business contracts.
 
-`FundingMonitor.ApiHost` является единым composition root и подключает модули через их точки регистрации. HTTP routes, единый `/openapi/v1.json` и `/scalar` сохраняются.
+`ArbitrageCopilot.ApiHost` является единым composition root и подключает модули через их точки регистрации. HTTP routes, единый `/openapi/v1.json` и `/scalar` сохраняются.
 
 ## Данные
 
@@ -48,7 +48,7 @@ Backend остаётся одним deployable приложением, но ра
 
 `Arbitrage` рассчитывает пары на каждый запрос из ставок `CurrentRates`. `ExchangeIntegration` остаётся stateless, пока не появится конкретный сценарий persistence.
 
-Устаревшие development-данные не переносятся. Новые module migrations создают clean baseline. Миграции применяет отдельное console application `FundingMonitor.DatabaseMigrator`; `ApiHost` не изменяет database schema при запуске.
+Устаревшие development-данные не переносятся. Новые module migrations создают clean baseline. Миграции применяет отдельное console application `ArbitrageCopilot.DatabaseMigrator`; `ApiHost` не изменяет database schema при запуске.
 
 ## Коммуникация
 

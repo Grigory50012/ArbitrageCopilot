@@ -1,4 +1,4 @@
-# Contributing to FundingMonitor
+# Contributing to ArbitrageCopilot
 
 Спасибо за интерес к проекту! Приветствуем любые вклады: баг-репорты, фичи, улучшения docs, рефакторинг.
 
@@ -8,19 +8,19 @@
 
 ```bash
 # 1. Fork & Clone
-git clone https://github.com/YOUR_FORK/FundingMonitor.git
-cd FundingMonitor
+git clone https://github.com/YOUR_FORK/ArbitrageCopilot.git
+cd ArbitrageCopilot
 
 # 2. Infrastructure
 docker compose up -d --remove-orphans
 
 # 3. Backend
 dotnet restore
-dotnet run --project src/FundingMonitor.DatabaseMigrator
-dotnet run --project src/FundingMonitor.ApiHost
+dotnet run --project src/ArbitrageCopilot.DatabaseMigrator
+dotnet run --project src/ArbitrageCopilot.ApiHost
 
 # 4. Frontend
-cd frontend/FundingMonitor.Web
+cd frontend/ArbitrageCopilot.Web
 npm install
 npm run dev
 ```
@@ -106,7 +106,7 @@ dotnet format                      # Автоисправление
 
 ### Frontend (TypeScript/React)
 
-- **ESLint** — настроен в `frontend/FundingMonitor.Web`
+- **ESLint** — настроен в `frontend/ArbitrageCopilot.Web`
 - **Скрипты**:
   ```bash
   npm run lint      # Проверка
@@ -141,9 +141,9 @@ dotnet format                      # Автоисправление
 ### Database Changes
 
 1. Измените persistence-модель и DbContext владельца. Сейчас DbContext есть у HistoricalRates и Positions.
-2. Создайте миграцию в `Persistence/Migrations` этого модуля, указав проект `src/Modules/<Module>/FundingMonitor.<Module>.csproj` и нужный `--context`; startup project — `src/FundingMonitor.DatabaseMigrator`.
+2. Создайте миграцию в `Persistence/Migrations` этого модуля, указав проект `src/Modules/<Module>/ArbitrageCopilot.<Module>.csproj` и нужный `--context`; startup project — `src/ArbitrageCopilot.DatabaseMigrator`.
 3. Проверьте SQL, snapshot и integration tests; коммитьте миграцию вместе с моделью.
-4. Примените `dotnet run --project src/FundingMonitor.DatabaseMigrator` до запуска ApiHost.
+4. Примените `dotnet run --project src/ArbitrageCopilot.DatabaseMigrator` до запуска ApiHost.
 5. Не редактируйте уже применённые миграции и не добавляйте cross-schema queries/FK. CurrentMarketData, ExchangeIntegration, Arbitrage и CoinIcons не имеют схемы в базе.
 
 Границы шести модулей и их вертикальные слайсы описаны в [архитектуре](docs/architecture/index.md) и [ADR 0012](docs/adr/0012-strict-modular-monolith.md).
@@ -152,20 +152,20 @@ dotnet format                      # Автоисправление
 
 ## Testing
 
-Backend использует отдельные модульные unit/integration suites, architecture tests и `ApiHost.IntegrationTests`. Полный прогон: `dotnet test FundingMonitor.sln`; для PostgreSQL Testcontainers нужен работающий Docker. HTTP-тесты используют `WebApplicationFactory<Program>`, подменяя внешние биржи.
+Backend использует отдельные модульные unit/integration suites, architecture tests и `ApiHost.IntegrationTests`. Полный прогон: `dotnet test ArbitrageCopilot.sln`; для PostgreSQL Testcontainers нужен работающий Docker. HTTP-тесты используют `WebApplicationFactory<Program>`, подменяя внешние биржи.
 
 Структура тестов повторяет структуру `src`:
 
-- `FundingMonitor.<Модуль>.UnitTests` и `.IntegrationTests` ссылаются только на свой модуль; папки внутри повторяют его срезы (`GetFundingArbitrage`, `CollectHistoricalRates`). Общие примитивы проверяет `FundingMonitor.SharedKernel.UnitTests`.
-- `FundingMonitor.ApiHost.IntegrationTests` — то, что видно только на собранном приложении: эндпоинты, OpenAPI, журнал, миграции. Эндпоинту без базы достаточно `OfflineApiFactory`, с базой — `PostgreSqlFixture`.
-- `FundingMonitor.ArchitectureTests` — границы проектов. Разрешённые зависимости записаны в одном месте, `ModuleRules.cs`; новый проект в `src` нужно добавить туда, иначе тест упадёт.
+- `ArbitrageCopilot.<Модуль>.UnitTests` и `.IntegrationTests` ссылаются только на свой модуль; папки внутри повторяют его срезы (`GetFundingArbitrage`, `CollectHistoricalRates`). Общие примитивы проверяет `ArbitrageCopilot.SharedKernel.UnitTests`.
+- `ArbitrageCopilot.ApiHost.IntegrationTests` — то, что видно только на собранном приложении: эндпоинты, OpenAPI, журнал, миграции. Эндпоинту без базы достаточно `OfflineApiFactory`, с базой — `PostgreSqlFixture`.
+- `ArbitrageCopilot.ArchitectureTests` — границы проектов. Разрешённые зависимости записаны в одном месте, `ModuleRules.cs`; новый проект в `src` нужно добавить туда, иначе тест упадёт.
 - Общие настройки тестовых проектов — в `tests/Directory.Build.props`; он подключает общий `Directory.Build.props`.
 
 Во frontend обязательны `npm run lint`, `npm test`, `npm run test:e2e` и `npm run build`. Добавляйте релевантные тесты вместе с изменением поведения.
 
-Тесты фронтенда (`frontend/FundingMonitor.Web/tests`) лежат так же, как файлы в `src`: `src/features/terminal/terminalModel.ts` проверяет `tests/features/terminal/terminalModel.test.mjs`. Исходники импортируются напрямую (`import … from "../../../src/….ts"`), в том числе файлы, которые импортируют другие: TypeScript для Node подключает `tests/support/typescript.mjs`. Один файл запускается так: `node --import ./tests/support/typescript.mjs --test tests/features/terminal/terminalModel.test.mjs`.
+Тесты фронтенда (`frontend/ArbitrageCopilot.Web/tests`) лежат так же, как файлы в `src`: `src/features/terminal/terminalModel.ts` проверяет `tests/features/terminal/terminalModel.test.mjs`. Исходники импортируются напрямую (`import … from "../../../src/….ts"`), в том числе файлы, которые импортируют другие: TypeScript для Node подключает `tests/support/typescript.mjs`. Один файл запускается так: `node --import ./tests/support/typescript.mjs --test tests/features/terminal/terminalModel.test.mjs`.
 
-Сценарии в браузере (`frontend/FundingMonitor.Web/e2e`, Playwright) проверяют таблицу, страницу пары, добавление и закрытие позиции. Перед первым запуском один раз скачайте браузер: `npx playwright install chromium`. Команда `npm run test:e2e` сама собирает фронтенд и отдаёт его на порту 4300; запущенные API и `npm run dev` ей не нужны и не мешают.
+Сценарии в браузере (`frontend/ArbitrageCopilot.Web/e2e`, Playwright) проверяют таблицу, страницу пары, добавление и закрытие позиции. Перед первым запуском один раз скачайте браузер: `npx playwright install chromium`. Команда `npm run test:e2e` сама собирает фронтенд и отдаёт его на порту 4300; запущенные API и `npm run dev` ей не нужны и не мешают.
 
 - Все ответы API подменяет `e2e/fakeApi.ts`, поэтому сценарии не зависят от рынка и не пишут в базу. Запрос, которого он не знает, — ошибка теста: добавьте ответ туда.
 - Котировки в `e2e/marketData.ts` круглые, а время остановлено, чтобы ожидаемые числа можно было посчитать вручную. Типы взяты из `src/types/generated/api.ts`: после изменения DTO расхождение покажет `npm run build`.

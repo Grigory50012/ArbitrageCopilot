@@ -1,4 +1,4 @@
-# Индекс документации FundingMonitor
+# Индекс документации ArbitrageCopilot
 
 Это главный вход в документацию проекта. Используй его и в Obsidian, и при чтении файлов в GitHub.
 
@@ -28,7 +28,7 @@
 
 - [Root README](../README.md)
 - [Backend README](../src/README.md)
-- [Frontend README](../frontend/FundingMonitor.Web/README.md)
+- [Frontend README](../frontend/ArbitrageCopilot.Web/README.md)
 - [Contributing](../CONTRIBUTING.md)
 
 ## API endpoints

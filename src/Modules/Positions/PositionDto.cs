@@ -1,4 +1,4 @@
-namespace FundingMonitor.Positions;
+namespace ArbitrageCopilot.Positions;
 
 /// <summary>
 /// An arbitrage position entered by the user. Symbol is the coin under its common name (PEPE-USDT);

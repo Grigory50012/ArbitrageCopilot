@@ -1,4 +1,4 @@
-namespace FundingMonitor.HistoricalRates.CleanupHistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates.CleanupHistoricalRates;
 
 internal sealed class HistoricalRatesCleanupOptions
 {

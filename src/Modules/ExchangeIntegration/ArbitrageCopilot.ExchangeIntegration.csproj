@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);ArbitrageCopilot.ExchangeIntegration.Contracts/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Binance.Net" />
+    <PackageReference Include="Bybit.Net" />
+    <PackageReference Include="JK.OKX.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ArbitrageCopilot.ExchangeIntegration.Contracts\ArbitrageCopilot.ExchangeIntegration.Contracts.csproj" />
+    <ProjectReference Include="..\..\ArbitrageCopilot.SharedKernel\ArbitrageCopilot.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

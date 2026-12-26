@@ -1,7 +1,7 @@
-using FundingMonitor.HistoricalRates.Contracts;
-using FundingMonitor.HistoricalRates.Persistence;
+using ArbitrageCopilot.HistoricalRates.Contracts;
+using ArbitrageCopilot.HistoricalRates.Persistence;
 
-namespace FundingMonitor.HistoricalRates.GetFundingPayments;
+namespace ArbitrageCopilot.HistoricalRates.GetFundingPayments;
 
 internal sealed class HistoricalRatesReader(IHistoricalRatesRepository repository, HistoryVersion version)
     : IHistoricalRatesModule

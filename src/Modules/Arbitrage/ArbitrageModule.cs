@@ -1,12 +1,12 @@
-using FundingMonitor.Arbitrage.FundingHistory;
-using FundingMonitor.Arbitrage.GetArbitrageCoins;
-using FundingMonitor.Arbitrage.GetFundingArbitrage;
-using FundingMonitor.Arbitrage.GetFuturesArbitrage;
+using ArbitrageCopilot.Arbitrage.FundingHistory;
+using ArbitrageCopilot.Arbitrage.GetArbitrageCoins;
+using ArbitrageCopilot.Arbitrage.GetFundingArbitrage;
+using ArbitrageCopilot.Arbitrage.GetFuturesArbitrage;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace FundingMonitor.Arbitrage;
+namespace ArbitrageCopilot.Arbitrage;
 
 public static class ArbitrageModule
 {

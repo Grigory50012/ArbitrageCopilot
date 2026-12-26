@@ -1,4 +1,4 @@
-namespace FundingMonitor.HistoricalRates.CollectHistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates.CollectHistoricalRates;
 
 internal sealed class HistoricalDataCollectionOptions
 {

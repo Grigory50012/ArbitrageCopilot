@@ -4,7 +4,7 @@ using NLog;
 using NLog.Config;
 using NLog.Extensions.Logging;
 
-namespace FundingMonitor.Hosting;
+namespace ArbitrageCopilot.Hosting;
 
 // Host configuration only; modules continue to depend on ILogger<T>.
 internal static class LocalLogging
@@ -16,7 +16,7 @@ internal static class LocalLogging
         var config = new XmlLoggingConfiguration(Path.Combine(AppContext.BaseDirectory, "nlog.config"), factory);
         config.Variables["logDirectory"] = directory;
         factory.Configuration = config;
-        factory.GetLogger("FundingMonitor.Hosting").Info("Logging initialized at {LogDirectory}", directory);
+        factory.GetLogger("ArbitrageCopilot.Hosting").Info("Logging initialized at {LogDirectory}", directory);
         return factory;
     }
 

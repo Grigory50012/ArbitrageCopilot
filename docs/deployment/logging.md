@@ -1,6 +1,6 @@
 # Локальные журналы
 
-FundingMonitor использует ILogger<T> в модулях и NLog в ApiHost/DatabaseMigrator. Консоль показывает краткие сообщения с местным временем, файлы содержат JSONL: одно событие на строку, время UTC. Seq и другие серверы не требуются.
+ArbitrageCopilot использует ILogger<T> в модулях и NLog в ApiHost/DatabaseMigrator. Консоль показывает краткие сообщения с местным временем, файлы содержат JSONL: одно событие на строку, время UTC. Seq и другие серверы не требуются.
 
 ## Расположение и хранение
 
@@ -21,10 +21,10 @@ Timestamp, Level, Category, Message, MessageTemplate; Exception при нали�
 
 Information содержит итоги операций и HTTP-запросов. Warning — временные сбои с повтором и ожидаемые ошибки запроса (кроме 404 иконки монеты: это обычный ответ, он пишется как Information). Error — сбой, после которого операция не повторяется сама. Debug содержит отдельные события и подробности шлюзов. Штатная отмена не является Error.
 
-Для адресного Debug добавьте правило перед общим FundingMonitor.* в src/Logging/nlog.config, пересоберите и перезапустите приложение:
+Для адресного Debug добавьте правило перед общим ArbitrageCopilot.* в src/Logging/nlog.config, пересоберите и перезапустите приложение:
 
 ```xml
-<logger name="FundingMonitor.HistoricalRates.*" minlevel="Debug" writeTo="file,console" final="true" />
+<logger name="ArbitrageCopilot.HistoricalRates.*" minlevel="Debug" writeTo="file,console" final="true" />
 ```
 
 

@@ -1,10 +1,10 @@
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.SharedKernel;
 using OKX.Net.Enums;
 using OKX.Net.Objects.Market;
 using OKX.Net.Objects.Public;
 
-namespace FundingMonitor.ExchangeIntegration.Gateways;
+namespace ArbitrageCopilot.ExchangeIntegration.Gateways;
 
 internal sealed partial class OkxExchangeGateway
 {

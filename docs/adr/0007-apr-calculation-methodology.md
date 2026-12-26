@@ -30,7 +30,7 @@ public static decimal Calculate(decimal rate, decimal intervalHours) =>
 
 ### Исторический APR за период (frontend)
 
-Рассчитывается в браузере функцией `calculateAprStats` (`frontend/FundingMonitor.Web/src/features/historical-rates/aprStats.ts`) из тех же выплат, по которым строится график истории.
+Рассчитывается в браузере функцией `calculateAprStats` (`frontend/ArbitrageCopilot.Web/src/features/historical-rates/aprStats.ts`) из тех же выплат, по которым строится график истории.
 
 1. Для каждой биржи берём выплаты из `GET /api/v1/History` (отдельный запрос на биржу за последний 31 день, `from` = сейчас − 31 день, без ограничения числа строк).
 2. Для периода `days` выбираем выплаты в скользящем окне `(now − days × 24 ч, now]`.

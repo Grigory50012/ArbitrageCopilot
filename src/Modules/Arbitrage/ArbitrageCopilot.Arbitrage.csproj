@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\ArbitrageCopilot.SharedKernel\ArbitrageCopilot.SharedKernel.csproj"/>
+        <ProjectReference Include="..\CurrentMarketData\ArbitrageCopilot.CurrentMarketData.Contracts\ArbitrageCopilot.CurrentMarketData.Contracts.csproj"/>
+        <ProjectReference Include="..\HistoricalRates\ArbitrageCopilot.HistoricalRates.Contracts\ArbitrageCopilot.HistoricalRates.Contracts.csproj"/>
+    </ItemGroup>
+</Project>

@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace FundingMonitor.HistoricalRates.Persistence;
+namespace ArbitrageCopilot.HistoricalRates.Persistence;
 
 public sealed class HistoricalRatesDbContext(
     DbContextOptions<HistoricalRatesDbContext> options) : DbContext(options)

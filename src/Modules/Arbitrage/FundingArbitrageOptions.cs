@@ -1,4 +1,4 @@
-namespace FundingMonitor.Arbitrage;
+namespace ArbitrageCopilot.Arbitrage;
 
 internal sealed class FundingArbitrageOptions
 {

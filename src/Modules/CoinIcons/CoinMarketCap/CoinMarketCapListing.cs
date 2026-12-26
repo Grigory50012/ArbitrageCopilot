@@ -1,4 +1,4 @@
-namespace FundingMonitor.CoinIcons.CoinMarketCap;
+namespace ArbitrageCopilot.CoinIcons.CoinMarketCap;
 
 /// <summary>
 /// An entry of the CoinMarketCap map: one asset under its ticker. Rank is null for unranked assets. Untracked

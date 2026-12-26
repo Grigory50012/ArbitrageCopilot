@@ -1,10 +1,10 @@
-using FundingMonitor.Positions.Persistence;
+using ArbitrageCopilot.Positions.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace FundingMonitor.Positions;
+namespace ArbitrageCopilot.Positions;
 
 /// <summary>Arbitrage positions entered by the user (ADR 0018). Depends on no other module.</summary>
 public static class PositionsModule

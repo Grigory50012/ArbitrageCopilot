@@ -1,0 +1,66 @@
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.HistoricalRates.CollectHistoricalRates;
+using ArbitrageCopilot.HistoricalRates.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Time.Testing;
+using Testcontainers.PostgreSql;
+using Xunit;
+
+namespace ArbitrageCopilot.HistoricalRates.IntegrationTests.Infrastructure;
+
+public sealed class HistoricalRatesPostgreSqlFixture : IAsyncLifetime
+{
+    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:17-alpine")
+        .WithDatabase("historical_rates_tests")
+        .WithUsername("postgres")
+        .WithPassword("postgres")
+        .Build();
+
+    public async ValueTask InitializeAsync()
+    {
+        await _container.StartAsync();
+        await using var context = await CreateDbContextAsync();
+        await context.Database.MigrateAsync();
+    }
+
+    public ValueTask DisposeAsync() => _container.DisposeAsync();
+
+    public async Task ResetAsync()
+    {
+        await using var context = await CreateDbContextAsync();
+        await context.Database.ExecuteSqlRawAsync(
+            "TRUNCATE TABLE historical_rates.\"HistoricalFundingRates\" CASCADE",
+            TestContext.Current.CancellationToken);
+    }
+
+    public Task<HistoricalRatesDbContext> CreateDbContextAsync()
+    {
+        var options = new DbContextOptionsBuilder<HistoricalRatesDbContext>()
+            .UseNpgsql(_container.GetConnectionString(), npgsql =>
+                npgsql.MigrationsHistoryTable("__EFMigrationsHistory", "historical_rates")).Options;
+        return Task.FromResult(new HistoricalRatesDbContext(options));
+    }
+
+    public ValueTask<AsyncServiceScope> CreateScopeAsync(
+        IExchangeMarketDataModule exchangeModule)
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddSingleton(exchangeModule);
+        services.AddSingleton<TimeProvider>(new FakeTimeProvider(
+            new DateTimeOffset(2026, 9, 8, 12, 0, 0, TimeSpan.Zero)));
+        services.AddDbContext<HistoricalRatesDbContext>(options =>
+        {
+            options.UseNpgsql(_container.GetConnectionString());
+        });
+        services.AddSingleton<HistoryVersion>();
+        services.AddScoped<IHistoricalRatesRepository, HistoricalRatesRepository>();
+        services.AddScoped<HistoricalRatesCollector>();
+        return ValueTask.FromResult(services.BuildServiceProvider().CreateAsyncScope());
+    }
+}
+
+[CollectionDefinition("HistoricalRatesPostgreSql")]
+public sealed class HistoricalRatesPostgreSqlCollection :
+    ICollectionFixture<HistoricalRatesPostgreSqlFixture>;

@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging;
 
-namespace FundingMonitor.ExchangeIntegration.Gateways;
+namespace ArbitrageCopilot.ExchangeIntegration.Gateways;
 
 /// <summary>Funding interval and rate limits of one symbol, from the fundingInfo request.</summary>
 internal readonly record struct BinanceFundingInfo(int IntervalHours, decimal? Cap, decimal? Floor);

@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR)
 
-Этот каталог содержит записи архитектурных решений (Architecture Decision Records) для проекта FundingMonitor.
+Этот каталог содержит записи архитектурных решений (Architecture Decision Records) для проекта ArbitrageCopilot.
 
 ## Что такое ADR?
 

@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Logging;
 
-namespace FundingMonitor.ExchangeIntegration.Gateways;
+namespace ArbitrageCopilot.ExchangeIntegration.Gateways;
 
 /// <summary>
 /// State of one exchange symbol from the exchange's instrument list. A symbol that is not trading

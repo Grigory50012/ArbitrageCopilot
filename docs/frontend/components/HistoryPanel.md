@@ -5,7 +5,7 @@
 ## Реальная реализация
 
 ```text
-frontend/FundingMonitor.Web/src/features/historical-rates/HistoryChartPanel.tsx
+frontend/ArbitrageCopilot.Web/src/features/historical-rates/HistoryChartPanel.tsx
 ```
 
 Файлы графика в `src/features/historical-rates`:

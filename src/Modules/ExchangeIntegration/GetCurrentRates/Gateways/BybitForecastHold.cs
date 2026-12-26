@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace FundingMonitor.ExchangeIntegration.Gateways;
+namespace ArbitrageCopilot.ExchangeIntegration.Gateways;
 
 /// <summary>
 /// The last real funding forecast of every Bybit symbol, kept between cycles (the gateways are created

@@ -1,10 +1,10 @@
-using FundingMonitor.HistoricalRates.Persistence;
+using ArbitrageCopilot.HistoricalRates.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace FundingMonitor.HistoricalRates.CleanupHistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates.CleanupHistoricalRates;
 
 internal sealed class HistoricalRatesCleanupService(
     IDbContextFactory<HistoricalRatesDbContext> dbContextFactory,

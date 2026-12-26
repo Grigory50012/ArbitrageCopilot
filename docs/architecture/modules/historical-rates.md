@@ -24,7 +24,7 @@ flowchart LR
 | `GetFundingPayments` | `IHistoricalRatesModule` для других модулей: выплаты всех контрактов за период `[since, until]` и `Version`, которая растёт при каждом изменении сохранённых выплат (хранится в памяти, `HistoryVersion`) |
 | `Persistence` | Общие DbContext, миграции и `IHistoricalRatesRepository`: запись выплат, последняя выплата каждого контракта и один метод чтения `GetPaymentsAsync(PaymentsQuery)` для обоих срезов |
 
-Срезы находятся в одном проекте `FundingMonitor.HistoricalRates`. Другим модулям история доступна только через `FundingMonitor.HistoricalRates.Contracts` (`IHistoricalRatesModule`, `FundingPaymentView`); сейчас его читает `Arbitrage`. `ApiHost` регистрирует модуль целиком, а `DatabaseMigrator` подключает только БД. Сбор обращается к биржам через `ExchangeIntegration.Contracts`, а к текущим ставкам — через `CurrentMarketData.Contracts`. Решение и его альтернативы описаны в [ADR 0014](../../adr/0014-history-collection-loop-without-broker.md).
+Срезы находятся в одном проекте `ArbitrageCopilot.HistoricalRates`. Другим модулям история доступна только через `ArbitrageCopilot.HistoricalRates.Contracts` (`IHistoricalRatesModule`, `FundingPaymentView`); сейчас его читает `Arbitrage`. `ApiHost` регистрирует модуль целиком, а `DatabaseMigrator` подключает только БД. Сбор обращается к биржам через `ExchangeIntegration.Contracts`, а к текущим ставкам — через `CurrentMarketData.Contracts`. Решение и его альтернативы описаны в [ADR 0014](../../adr/0014-history-collection-loop-without-broker.md).
 
 ## Сбор истории
 
@@ -126,7 +126,7 @@ Backend не рассчитывает исторический APR. Frontend п�
 - [Repository и upsert](../../../src/Modules/HistoricalRates/Persistence/HistoricalRatesRepository.cs)
 - [Выдача истории](../../../src/Modules/HistoricalRates/GetHistory/HistoryController.cs)
 - [Проверка `/health` по базе](../../../src/Modules/HistoricalRates/CheckHealth/HistoryDatabaseHealthCheck.cs) (`history-database`): `Unhealthy`, если база истории не отвечает
-- [Очистка истории](../../../src/Modules/HistoricalRates/CleanupHistoricalRates/HistoricalRatesCleanupService.cs) · тесты [расписания](../../../tests/FundingMonitor.HistoricalRates.UnitTests/CleanupHistoricalRates/HistoricalRatesCleanupServiceTests.cs) и [удаления](../../../tests/FundingMonitor.HistoricalRates.IntegrationTests/CleanupHistoricalRates/HistoricalRatesCleanupServiceTests.cs)
-- Unit tests [расписания](../../../tests/FundingMonitor.HistoricalRates.UnitTests/CollectHistoricalRates/HistoryCollectionScheduleTests.cs) и [цикла](../../../tests/FundingMonitor.HistoricalRates.UnitTests/CollectHistoricalRates/HistoryCollectionBackgroundServiceTests.cs) и [integration tests](../../../tests/FundingMonitor.HistoricalRates.IntegrationTests/Persistence/HistoricalPersistenceTests.cs)
+- [Очистка истории](../../../src/Modules/HistoricalRates/CleanupHistoricalRates/HistoricalRatesCleanupService.cs) · тесты [расписания](../../../tests/ArbitrageCopilot.HistoricalRates.UnitTests/CleanupHistoricalRates/HistoricalRatesCleanupServiceTests.cs) и [удаления](../../../tests/ArbitrageCopilot.HistoricalRates.IntegrationTests/CleanupHistoricalRates/HistoricalRatesCleanupServiceTests.cs)
+- Unit tests [расписания](../../../tests/ArbitrageCopilot.HistoricalRates.UnitTests/CollectHistoricalRates/HistoryCollectionScheduleTests.cs) и [цикла](../../../tests/ArbitrageCopilot.HistoricalRates.UnitTests/CollectHistoricalRates/HistoryCollectionBackgroundServiceTests.cs) и [integration tests](../../../tests/ArbitrageCopilot.HistoricalRates.IntegrationTests/Persistence/HistoricalPersistenceTests.cs)
 
 См. также [сквозные сценарии](../scenarios.md), [схему БД](../../database-schema.md), [ADR 0014](../../adr/0014-history-collection-loop-without-broker.md).

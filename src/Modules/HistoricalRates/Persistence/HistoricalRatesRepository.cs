@@ -1,9 +1,9 @@
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using NpgsqlTypes;
 
-namespace FundingMonitor.HistoricalRates.Persistence;
+namespace ArbitrageCopilot.HistoricalRates.Persistence;
 
 internal sealed class HistoricalRatesRepository(
     HistoricalRatesDbContext dbContext,

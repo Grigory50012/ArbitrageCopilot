@@ -1,4 +1,4 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("FundingMonitor.CoinIcons.UnitTests")]
-[assembly: InternalsVisibleTo("FundingMonitor.ApiHost.IntegrationTests")]
+[assembly: InternalsVisibleTo("ArbitrageCopilot.CoinIcons.UnitTests")]
+[assembly: InternalsVisibleTo("ArbitrageCopilot.ApiHost.IntegrationTests")]

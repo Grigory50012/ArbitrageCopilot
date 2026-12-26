@@ -1,4 +1,4 @@
-# FundingMonitor
+# ArbitrageCopilot
 
 Инструмент для поиска и разбора арбитража ставок финансирования (funding rate) на криптовалютных бессрочных фьючерсах. Следит за Binance, Bybit и OKX в реальном времени, хранит историю выплат и подсказывает, какие пары бирж сейчас стоит рассмотреть.
 
@@ -10,7 +10,7 @@
 
 Идея арбитража: открыть **шорт** на бирже, где ставка выше, и **лонг** на бирже, где она ниже, на одинаковое количество монет. Позиции страхуют друг друга от движения цены, а разница ставок приходит деньгами на каждой выплате. Её удобно сравнивать в годовых процентах (APR).
 
-На деле всё сложнее, чем «нашёл разницу — зашёл»: разные интервалы выплат, разница цен между биржами на входе, комиссии, проскальзывание по стакану, ставка, которая держится пару часов и исчезает. FundingMonitor нужен, чтобы видеть это сразу, а не считать вручную.
+На деле всё сложнее, чем «нашёл разницу — зашёл»: разные интервалы выплат, разница цен между биржами на входе, комиссии, проскальзывание по стакану, ставка, которая держится пару часов и исчезает. ArbitrageCopilot нужен, чтобы видеть это сразу, а не считать вручную.
 
 ### Что умеет
 
@@ -67,9 +67,9 @@ docker compose up -d --remove-orphans
 
 ```bash
 dotnet restore
-dotnet build FundingMonitor.sln
-dotnet run --project src/FundingMonitor.DatabaseMigrator
-dotnet run --project src/FundingMonitor.ApiHost
+dotnet build ArbitrageCopilot.sln
+dotnet run --project src/ArbitrageCopilot.DatabaseMigrator
+dotnet run --project src/ArbitrageCopilot.ApiHost
 ```
 
 Сначала `DatabaseMigrator` применяет миграции модулей; `ApiHost` запускается только после его успешного завершения и не меняет схему БД. После удаления схем их нужно заново создать запуском `DatabaseMigrator`; одного запуска `ApiHost` недостаточно.
@@ -91,7 +91,7 @@ https://localhost:5001/openapi/v1.json
 ### Frontend
 
 ```bash
-cd frontend/FundingMonitor.Web
+cd frontend/ArbitrageCopilot.Web
 npm install
 npm run dev
 ```
@@ -105,7 +105,7 @@ http://127.0.0.1:5173
 После изменения backend DTO обновите generated frontend types при запущенном API. Скрипт читает `https://localhost:5001/openapi/v1.json` и доверяет dev-сертификату через системное хранилище (`node --use-system-ca`), поэтому сертификат должен быть доверенным: `dotnet dev-certs https --trust`.
 
 ```bash
-cd frontend/FundingMonitor.Web
+cd frontend/ArbitrageCopilot.Web
 npm run generate:api-types
 ```
 
@@ -138,7 +138,7 @@ npm run generate:api-types
 - [Docker Deployment](docs/deployment/docker.md)
 - [Frontend Components](docs/frontend/components/index.md)
 - [Backend README](src/README.md)
-- [Frontend README](frontend/FundingMonitor.Web/README.md)
+- [Frontend README](frontend/ArbitrageCopilot.Web/README.md)
 
 ## API
 

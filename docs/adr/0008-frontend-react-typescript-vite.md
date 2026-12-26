@@ -29,7 +29,7 @@
 
 **Архитектура**:
 ```
-frontend/FundingMonitor.Web/src/
+frontend/ArbitrageCopilot.Web/src/
 ├── app/providers/    # Application-level providers
 ├── entities/         # UI domain constants and badges
 ├── features/         # Feature-owned API, hooks, components and models

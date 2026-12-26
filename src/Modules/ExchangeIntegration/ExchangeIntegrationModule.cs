@@ -5,8 +5,8 @@ using Bybit.Net;
 using Bybit.Net.Clients;
 using Bybit.Net.Objects.Options;
 using CryptoExchange.Net.Objects.Options;
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.ExchangeIntegration.Gateways;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.ExchangeIntegration.Gateways;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
@@ -14,7 +14,7 @@ using OKX.Net;
 using OKX.Net.Clients;
 using OKX.Net.Objects.Options;
 
-namespace FundingMonitor.ExchangeIntegration;
+namespace ArbitrageCopilot.ExchangeIntegration;
 
 public static class ExchangeIntegrationModule
 {

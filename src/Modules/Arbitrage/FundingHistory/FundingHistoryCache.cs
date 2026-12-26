@@ -1,10 +1,10 @@
 using System.Diagnostics;
-using FundingMonitor.HistoricalRates.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.HistoricalRates.Contracts;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace FundingMonitor.Arbitrage.FundingHistory;
+namespace ArbitrageCopilot.Arbitrage.FundingHistory;
 
 /// <summary>Funding payments of every contract for the last days, by exchange symbol, oldest first.</summary>
 internal sealed class FundingHistory(IReadOnlyDictionary<(ExchangeId, Symbol), FundingPoint[]> payments)

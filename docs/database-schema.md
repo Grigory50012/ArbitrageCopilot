@@ -49,8 +49,8 @@ Composite PK `(Exchange, NormalizedSymbol, FundingTime)` делает сохра
 Применение из корня репозитория:
 
 ```bash
-dotnet run --project src/FundingMonitor.DatabaseMigrator
-dotnet run --project src/FundingMonitor.ApiHost
+dotnet run --project src/ArbitrageCopilot.DatabaseMigrator
+dotnet run --project src/ArbitrageCopilot.ApiHost
 ```
 
 Вторая команда допустима только после успешного завершения первой. ApiHost не применяет миграции. Первоначальный переход на модульную схему (ADR 0012) использовал baseline migrations без переноса прежних development-данных; повторный запуск migrator безопасен для уже актуальной схемы. При изменении модели новая миграция и snapshot коммитятся вместе с кодом владельца.

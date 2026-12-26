@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
-using FundingMonitor.CoinIcons.CoinMarketCap;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CoinIcons.CoinMarketCap;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.CoinIcons;
+namespace ArbitrageCopilot.CoinIcons;
 
 /// <summary>
 /// Picks the CoinMarketCap asset of a table coin. One ticker often names several assets (ARC, BAN, BTR), and

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace FundingMonitor.CoinIcons.CoinMarketCap;
+namespace ArbitrageCopilot.CoinIcons.CoinMarketCap;
 
 /// <summary>
 /// The public CoinMarketCap endpoints the website itself uses: the asset map (ticker → id) and the asset images.

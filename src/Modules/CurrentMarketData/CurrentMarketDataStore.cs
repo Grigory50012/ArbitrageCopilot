@@ -1,10 +1,10 @@
 using System.Collections.Concurrent;
-using FundingMonitor.CurrentMarketData.CollectCurrentMarketData;
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.CollectCurrentMarketData;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Options;
 
-namespace FundingMonitor.CurrentMarketData;
+namespace ArbitrageCopilot.CurrentMarketData;
 
 /// <summary>
 /// The latest quote of every pair, kept in memory: after a restart fresh quotes arrive within

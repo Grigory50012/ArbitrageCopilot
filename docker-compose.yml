@@ -1,10 +1,13 @@
+# Fixed, so the data volume does not depend on the name of the project folder.
+name: arbitragecopilot
+
 services:
   # ==================== PostgreSQL ====================
   postgres:
     image: postgres:17
-    container_name: funding_monitor_db
+    container_name: arbitrage_copilot_db
     environment:
-      POSTGRES_DB: funding_monitor
+      POSTGRES_DB: arbitrage_copilot
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -12,14 +15,14 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d funding_monitor"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d arbitrage_copilot"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
     restart: unless-stopped
     networks:
-      - funding_monitor
+      - arbitrage_copilot
 
 # ==================== Volumes ====================
 volumes:
@@ -28,5 +31,5 @@ volumes:
 
 # ==================== Networks ====================
 networks:
-  funding_monitor:
+  arbitrage_copilot:
     driver: bridge

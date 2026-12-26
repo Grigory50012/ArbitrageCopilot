@@ -1,6 +1,6 @@
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.Arbitrage.FundingHistory;
+namespace ArbitrageCopilot.Arbitrage.FundingHistory;
 
 internal readonly record struct FundingPoint(DateTimeOffset Time, decimal Rate);
 

@@ -1,6 +1,6 @@
-using FundingMonitor.CurrentMarketData.Contracts;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
 
-namespace FundingMonitor.Arbitrage;
+namespace ArbitrageCopilot.Arbitrage;
 
 /// <summary>Reads the current quotes and returns the arbitrage snapshot computed from them.</summary>
 internal sealed class ArbitrageQuotes(ICurrentMarketDataModule rates, ArbitrageSnapshotCache snapshots)

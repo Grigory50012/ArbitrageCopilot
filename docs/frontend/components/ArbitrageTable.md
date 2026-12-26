@@ -5,7 +5,7 @@
 ## Реальная реализация
 
 ```text
-frontend/FundingMonitor.Web/src/features/arbitrage/ArbitrageTable.tsx
+frontend/ArbitrageCopilot.Web/src/features/arbitrage/ArbitrageTable.tsx
 ```
 
 Файлы таблицы в `src/features/arbitrage`:

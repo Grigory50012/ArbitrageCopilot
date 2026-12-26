@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace FundingMonitor.Positions.Persistence;
+namespace ArbitrageCopilot.Positions.Persistence;
 
 internal sealed class PositionsRepository(IDbContextFactory<PositionsDbContext> contexts)
 {

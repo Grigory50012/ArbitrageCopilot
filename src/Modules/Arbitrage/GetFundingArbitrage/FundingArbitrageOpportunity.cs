@@ -1,7 +1,7 @@
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.Arbitrage.GetFundingArbitrage;
+namespace ArbitrageCopilot.Arbitrage.GetFundingArbitrage;
 
 /// <summary>
 /// Two legs of one coin on different exchanges, both with a known funding rate, interval

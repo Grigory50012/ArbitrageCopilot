@@ -1,4 +1,4 @@
-namespace FundingMonitor.Arbitrage.GetArbitrageCoins;
+namespace ArbitrageCopilot.Arbitrage.GetArbitrageCoins;
 
 /// <summary>
 /// Coins that form at least one pair right now, under their common names (PEPE-USDT, not 1000PEPE-USDT):

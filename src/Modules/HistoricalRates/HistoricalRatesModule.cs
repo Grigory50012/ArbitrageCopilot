@@ -1,16 +1,16 @@
-using FundingMonitor.HistoricalRates.CheckHealth;
-using FundingMonitor.HistoricalRates.CleanupHistoricalRates;
-using FundingMonitor.HistoricalRates.CollectHistoricalRates;
-using FundingMonitor.HistoricalRates.Contracts;
-using FundingMonitor.HistoricalRates.GetFundingPayments;
-using FundingMonitor.HistoricalRates.GetHistory;
-using FundingMonitor.HistoricalRates.Persistence;
+using ArbitrageCopilot.HistoricalRates.CheckHealth;
+using ArbitrageCopilot.HistoricalRates.CleanupHistoricalRates;
+using ArbitrageCopilot.HistoricalRates.CollectHistoricalRates;
+using ArbitrageCopilot.HistoricalRates.Contracts;
+using ArbitrageCopilot.HistoricalRates.GetFundingPayments;
+using ArbitrageCopilot.HistoricalRates.GetHistory;
+using ArbitrageCopilot.HistoricalRates.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace FundingMonitor.HistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates;
 
 public static class HistoricalRatesModule
 {

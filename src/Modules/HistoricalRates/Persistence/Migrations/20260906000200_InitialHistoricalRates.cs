@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace FundingMonitor.HistoricalRates.Persistence.Migrations
+namespace ArbitrageCopilot.HistoricalRates.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class InitialHistoricalRates : Migration

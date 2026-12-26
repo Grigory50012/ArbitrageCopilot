@@ -1,10 +1,10 @@
 # Frontend Components
 
-Документация по текущей frontend-структуре `frontend/FundingMonitor.Web`.
+Документация по текущей frontend-структуре `frontend/ArbitrageCopilot.Web`.
 
 ## Текущая структура
 
-Общая типографика панелей задаётся в `frontend/FundingMonitor.Web/src/index.css`: переменные `--panel-title-size` (16 px), `--panel-text-size` (12 px), `--panel-caption-size` (10 px). Классы `panel-title`, `panel-text`, `panel-value` и `panel-caption` применяются к заголовкам, основному тексту, числовым значениям и вторичным подписям. `Panel` задаёт общий основной размер через `dashboard-panel`; `dashboard-control` использует тот же размер текста; поля, фильтры и кнопки — без рамки на мягкой подложке высотой 28 px. Переключатели строятся только через `SegmentedControl` (классы `segmented`, `segmented-item`); выбор одного значения из списка, когда сегменты заняли бы слишком много места в строке, — через `SelectMenu` (кнопка `dashboard-control` с меню `popover`); кнопки-иконки — классом `icon-button`. Для изменения масштаба редактируйте эти переменные, а не отдельные компоненты.
+Общая типографика панелей задаётся в `frontend/ArbitrageCopilot.Web/src/index.css`: переменные `--panel-title-size` (16 px), `--panel-text-size` (12 px), `--panel-caption-size` (10 px). Классы `panel-title`, `panel-text`, `panel-value` и `panel-caption` применяются к заголовкам, основному тексту, числовым значениям и вторичным подписям. `Panel` задаёт общий основной размер через `dashboard-panel`; `dashboard-control` использует тот же размер текста; поля, фильтры и кнопки — без рамки на мягкой подложке высотой 28 px. Переключатели строятся только через `SegmentedControl` (классы `segmented`, `segmented-item`); выбор одного значения из списка, когда сегменты заняли бы слишком много места в строке, — через `SelectMenu` (кнопка `dashboard-control` с меню `popover`); кнопки-иконки — классом `icon-button`. Для изменения масштаба редактируйте эти переменные, а не отдельные компоненты.
 
 | Слой | Путь | Назначение |
 | --- | --- | --- |
@@ -78,14 +78,14 @@ PositionPage  -> usePosition / usePositionRows / usePairHistory -> useHistoryRat
 
 `useFuturesArbitrage` загружает `/Arbitrage/futures` и обновляется своим `refetchInterval`. Частоту автообновления (3/5/10/30 с, по умолчанию 5) пользователь выбирает в `RefreshControl`; она общая для всех страниц (`useRefreshInterval`). На главной таймер `useDashboardData` с этой частотой обновляет арбитраж фандинга; при остановленном автообновлении таймер ничего не запускает. На странице пары свой таймер (`startDashboardRefresh`) с той же частотой обновляет строки монеты без фильтров главной — из них панель пары и живые ставки графика. Кэш TanStack Query общий, поэтому при возврате на главную таблица показывается сразу. APR истории по периодам рассчитывается на frontend (`aprStats.ts`) из данных `useHistoryRates`. API-функции каждого feature используют общий Axios client и generated DTO types; composition features задумана только в `widgets` и `app`. Исключения: `arbitrage` берёт фильтры из `filters` (`FuturesPanel.tsx`) и частоту из `refresh`; `positions` — общие части `arbitrage`, `refresh` и `terminal` (стаканы, расчёт исполнения); `terminal` — только тип `PositionDraft` из `positions`. ESLint запрещает импорты лишь между `historical-rates` и `arbitrage`, остальное держится на договорённости.
 
-Backend состоит из модулей `CurrentMarketData`, `HistoricalRates`, `Arbitrage`, `Positions`, `CoinIcons` и `ExchangeIntegration`, зарегистрированных в `FundingMonitor.ApiHost`. HTTP-маршруты и OpenAPI-контракт сохранены. APR текущих ставок, spread и freshness рассчитываются на backend, исторический APR по периодам — на frontend; frontend отвечает за отображение, фильтры, сортировку и состояние UI. Типы обновляются через `npm run generate:api-types` из единого `/openapi/v1.json`.
+Backend состоит из модулей `CurrentMarketData`, `HistoricalRates`, `Arbitrage`, `Positions`, `CoinIcons` и `ExchangeIntegration`, зарегистрированных в `ArbitrageCopilot.ApiHost`. HTTP-маршруты и OpenAPI-контракт сохранены. APR текущих ставок, spread и freshness рассчитываются на backend, исторический APR по периодам — на frontend; frontend отвечает за отображение, фильтры, сортировку и состояние UI. Типы обновляются через `npm run generate:api-types` из единого `/openapi/v1.json`.
 
 ## State
 
 - Все ключи `localStorage` и `sessionStorage` объявлены в `src/config/storageKeys.ts` (`STORAGE_KEYS`). Значения ключей — то, что уже сохранено у пользователей: переименование сбрасывает настройку.
 - Фильтры сохраняются через `useLocalStorage` и восстанавливаются после перезагрузки страницы.
-- Фильтры фандинга и фильтры фьючерсов (`arbitrage.futures.filters`) хранятся отдельно. Выбранная пара хранится в адресе; прежний ключ `fundingMonitor.mainFilters` (`STORAGE_KEYS.legacyMainFilters`) удаляется при запуске.
-- В `sessionStorage` (до закрытия вкладки браузера): прокрутка таблицы каждой вкладки (`fundingMonitor.arbitrageScroll.funding` / `.futures`) и последняя открытая пара (`STORAGE_KEYS.lastPair`), которая подсвечена в таблице при возврате.
+- Фильтры фандинга и фильтры фьючерсов (`arbitrage.futures.filters`) хранятся отдельно. Выбранная пара хранится в адресе.
+- В `sessionStorage` (до закрытия вкладки браузера): прокрутка таблицы каждой вкладки (`arbitrageCopilot.arbitrageScroll.funding` / `.futures`) и последняя открытая пара (`STORAGE_KEYS.lastPair`), которая подсвечена в таблице при возврате.
 - Избранное, чёрный список, частота автообновления и настройки терминалов тоже сохраняются в `localStorage`.
 - Вид графика истории (`historyViewMode`: `spread` | `cumulative` | `exchanges`) и период графика сохраняются в `localStorage`.
 - Сортировка, размер и номер страницы арбитража сохраняются после перезагрузки, отдельно для фандинга и фьючерсов. При изменении фильтров, сортировки или размера страницы арбитраж возвращается на первую страницу; при уменьшении результатов выбирается последняя доступная страница после загрузки данных.

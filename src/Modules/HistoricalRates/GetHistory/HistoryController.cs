@@ -1,9 +1,9 @@
-using FundingMonitor.HistoricalRates.Persistence;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.HistoricalRates.Persistence;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace FundingMonitor.HistoricalRates.GetHistory;
+namespace ArbitrageCopilot.HistoricalRates.GetHistory;
 
 [ApiController]
 [Route("api/v1/[controller]")]

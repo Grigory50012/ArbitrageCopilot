@@ -1,4 +1,4 @@
-namespace FundingMonitor.CurrentMarketData.GetExchangeStatus;
+namespace ArbitrageCopilot.CurrentMarketData.GetExchangeStatus;
 
 /// <summary>
 /// Whether the exchange delivers quotes. LastSuccessOnUtc is null until its first quotes; ErrorCode

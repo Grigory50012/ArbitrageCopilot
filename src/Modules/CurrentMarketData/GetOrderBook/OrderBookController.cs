@@ -1,8 +1,8 @@
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace FundingMonitor.CurrentMarketData.GetOrderBook;
+namespace ArbitrageCopilot.CurrentMarketData.GetOrderBook;
 
 [ApiController]
 [Route("api/v1/[controller]")]

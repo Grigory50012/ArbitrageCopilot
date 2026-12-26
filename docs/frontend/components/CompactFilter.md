@@ -5,7 +5,7 @@
 ## Реальная реализация
 
 ```text
-frontend/FundingMonitor.Web/src/features/filters/CompactFilter.tsx
+frontend/ArbitrageCopilot.Web/src/features/filters/CompactFilter.tsx
 ```
 
 ## Props

@@ -1,9 +1,9 @@
 using System.Diagnostics;
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Logging;
 
-namespace FundingMonitor.CurrentMarketData.CollectCurrentMarketData;
+namespace ArbitrageCopilot.CurrentMarketData.CollectCurrentMarketData;
 
 internal sealed class CurrentFundingRateCollector(
     IExchangeMarketDataModule exchangeMarketData,

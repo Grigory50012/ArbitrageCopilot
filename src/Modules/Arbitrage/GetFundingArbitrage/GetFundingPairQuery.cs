@@ -1,7 +1,7 @@
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.Arbitrage.GetFundingArbitrage;
+namespace ArbitrageCopilot.Arbitrage.GetFundingArbitrage;
 
 /// <summary>
 /// One pair with fixed sides. The leg symbols are optional: they pick the legs when an exchange lists

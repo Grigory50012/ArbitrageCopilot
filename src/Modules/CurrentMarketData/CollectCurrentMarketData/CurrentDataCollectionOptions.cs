@@ -1,4 +1,4 @@
-namespace FundingMonitor.CurrentMarketData.CollectCurrentMarketData;
+namespace ArbitrageCopilot.CurrentMarketData.CollectCurrentMarketData;
 
 internal sealed class CurrentDataCollectionOptions
 {

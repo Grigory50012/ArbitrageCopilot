@@ -5,8 +5,8 @@
 ## Реальная реализация
 
 ```text
-frontend/FundingMonitor.Web/src/features/historical-rates/HistoryAprSummary.tsx
-frontend/FundingMonitor.Web/src/features/historical-rates/aprStats.ts
+frontend/ArbitrageCopilot.Web/src/features/historical-rates/HistoryAprSummary.tsx
+frontend/ArbitrageCopilot.Web/src/features/historical-rates/aprStats.ts
 ```
 
 ## Поведение

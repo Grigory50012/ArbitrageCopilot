@@ -1,7 +1,7 @@
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.Arbitrage;
+namespace ArbitrageCopilot.Arbitrage;
 
 /// <summary>
 /// Two quotes of one coin on different exchanges. The exchanges may name the coin differently and

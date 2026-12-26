@@ -1,4 +1,4 @@
-namespace FundingMonitor.Arbitrage.GetFuturesArbitrage;
+namespace ArbitrageCopilot.Arbitrage.GetFuturesArbitrage;
 
 /// <summary>
 /// One futures price arbitrage pair, with symbols and prices as in <see cref="GetFundingArbitrage.FundingArbitrageDto"/>.

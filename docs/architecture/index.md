@@ -1,6 +1,6 @@
-# Архитектура FundingMonitor
+# Архитектура ArbitrageCopilot
 
-FundingMonitor — модульный монолит. Один `FundingMonitor.ApiHost` собирает шесть изолированных модулей. Межмодульные зависимости проходят через `Contracts`. Каждый модуль группирует реализацию по сценариям внутри своего проекта.
+ArbitrageCopilot — модульный монолит. Один `ArbitrageCopilot.ApiHost` собирает шесть изолированных модулей. Межмодульные зависимости проходят через `Contracts`. Каждый модуль группирует реализацию по сценариям внутри своего проекта.
 
 ## Общая карта
 
@@ -42,11 +42,11 @@ flowchart LR
 
 `ExchangeIntegration`, `CurrentMarketData` и `HistoricalRates` содержат один проект реализации и отдельный проект `Contracts` с C#-интерфейсами и DTO для других модулей. `Arbitrage` содержит один проект реализации и читает `CurrentMarketData.Contracts` и `HistoricalRates.Contracts`; `HistoricalRates` читает `CurrentMarketData.Contracts`. `Positions` и `CoinIcons` не ссылаются на другие модули: их данные с рыночными соединяет фронтенд.
 
-`FundingMonitor.SharedKernel` содержит общие примитивы и каталог бирж. Каталог задаёт поддерживаемые биржи, форматы символов и торговые ссылки. Архитектурные тесты проверяют ссылки между проектами, зависимости сборок, публичные контракты и изоляцию схем базы данных.
+`ArbitrageCopilot.SharedKernel` содержит общие примитивы и каталог бирж. Каталог задаёт поддерживаемые биржи, форматы символов и торговые ссылки. Архитектурные тесты проверяют ссылки между проектами, зависимости сборок, публичные контракты и изоляцию схем базы данных.
 
 ## Данные и сбор истории
 
-В PostgreSQL хранятся история выплат и позиции: schema `historical_rates` принадлежит `HistoricalRates`, `positions` — `Positions`. Текущие котировки `CurrentMarketData` держит в памяти процесса и восстанавливает за секунды после перезапуска ([ADR 0015](../adr/0015-current-market-data-in-memory.md)). Cross-schema queries, foreign keys и EF navigation properties между модулями запрещены. Миграции применяет отдельный `FundingMonitor.DatabaseMigrator`; он же удаляет schema удалённых модулей. `ApiHost` не изменяет schema при запуске.
+В PostgreSQL хранятся история выплат и позиции: schema `historical_rates` принадлежит `HistoricalRates`, `positions` — `Positions`. Текущие котировки `CurrentMarketData` держит в памяти процесса и восстанавливает за секунды после перезапуска ([ADR 0015](../adr/0015-current-market-data-in-memory.md)). Cross-schema queries, foreign keys и EF navigation properties между модулями запрещены. Миграции применяет отдельный `ArbitrageCopilot.DatabaseMigrator`; он же удаляет schema удалённых модулей. `ApiHost` не изменяет schema при запуске.
 
 Модули не обмениваются событиями и брокер не используется. `HistoricalRates` каждые 10 секунд читает активные контракты через `ICurrentMarketDataModule`, сравнивает последнюю наступившую выплату с последней сохранённой и собирает историю отставших контрактов; upsert по `(Exchange, NormalizedSymbol, FundingTime)` делает повторный сбор безопасным. Состояние сбора хранится в памяти и восстанавливается из истории при старте, поэтому запускается один экземпляр backend ([ADR 0014](../adr/0014-history-collection-loop-without-broker.md)).
 

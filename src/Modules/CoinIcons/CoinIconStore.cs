@@ -1,10 +1,10 @@
 using System.Collections.Concurrent;
-using FundingMonitor.CoinIcons.CoinMarketCap;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.CoinIcons.CoinMarketCap;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace FundingMonitor.CoinIcons;
+namespace ArbitrageCopilot.CoinIcons;
 
 /// <summary>
 /// Coin icons from CoinMarketCap, kept on disk: every icon is downloaded once and served from the cache folder, so

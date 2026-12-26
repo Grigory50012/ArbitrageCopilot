@@ -1,4 +1,4 @@
-namespace FundingMonitor.CurrentMarketData.GetOrderBook;
+namespace ArbitrageCopilot.CurrentMarketData.GetOrderBook;
 
 /// <summary>Quantity in units of the exchange symbol (1000PEPE on Binance), already converted from OKX contracts.</summary>
 public sealed record OrderBookLevelDto(decimal Price, decimal Quantity);

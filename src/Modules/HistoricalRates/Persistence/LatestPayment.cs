@@ -1,5 +1,5 @@
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.HistoricalRates.Persistence;
+namespace ArbitrageCopilot.HistoricalRates.Persistence;
 
 public sealed record LatestPayment(ExchangeId Exchange, Symbol Symbol, DateTimeOffset FundingTime);

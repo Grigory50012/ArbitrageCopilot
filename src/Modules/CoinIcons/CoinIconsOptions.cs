@@ -1,4 +1,4 @@
-namespace FundingMonitor.CoinIcons;
+namespace ArbitrageCopilot.CoinIcons;
 
 public sealed class CoinIconsOptions
 {
@@ -11,6 +11,6 @@ public sealed class CoinIconsOptions
         string.IsNullOrWhiteSpace(CacheDirectory)
             ? Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create),
-                "FundingMonitor", "coin-icons")
+                "ArbitrageCopilot", "coin-icons")
             : Path.GetFullPath(CacheDirectory);
 }

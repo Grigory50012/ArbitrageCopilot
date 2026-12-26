@@ -1,1 +1,1 @@
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("FundingMonitor.Arbitrage.UnitTests")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ArbitrageCopilot.Arbitrage.UnitTests")]

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ArbitrageCopilot.SharedKernel\ArbitrageCopilot.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

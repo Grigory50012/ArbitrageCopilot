@@ -1,8 +1,8 @@
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.ExchangeIntegration.Gateways;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.ExchangeIntegration.Gateways;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.ExchangeIntegration;
+namespace ArbitrageCopilot.ExchangeIntegration;
 
 internal sealed class ExchangeMarketDataModule : IExchangeMarketDataModule, IExchangeBulkHistoryModule, IExchangeOrderBookModule
 {

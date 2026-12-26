@@ -1,6 +1,6 @@
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.Arbitrage.GetFuturesArbitrage;
+namespace ArbitrageCopilot.Arbitrage.GetFuturesArbitrage;
 
 internal sealed record GetFuturesArbitrageQuery(
     string? Symbol,

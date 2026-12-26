@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Text.Json;
 using SdkErrorType = CryptoExchange.Net.Objects.Errors.ErrorType;
 
-namespace FundingMonitor.ExchangeIntegration.Gateways;
+namespace ArbitrageCopilot.ExchangeIntegration.Gateways;
 
 /// <summary>A failed answer of the exchange SDK, thrown by <c>EnsureSuccess</c>.</summary>
 internal sealed class ExchangeGatewayFailureException(

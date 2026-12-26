@@ -17,7 +17,7 @@
 
 **Redis List (LPUSH / RPOP)** как персистентная очередь задач.
 
-- Producer (`HistoricalCollectionProducer`): `LPUSH` задачи в `funding_monitor:history_queue`
+- Producer (`HistoricalCollectionProducer`): `LPUSH` задачи в `arbitrage_copilot:history_queue`
 - Consumer (`HistoricalCollectionBackgroundService`): `RPOP` (блокирующий `BRPOP` с таймаутом)
 - Параллелизм: `SemaphoreSlim(MaxConcurrentTasks)` в консьюмере
 - Задача: `HistoricalCollectionTask { Symbol, Exchange, From, To, RetryCount }` — JSON сериализация
@@ -29,7 +29,7 @@
 ✅ **Плюсы**:
 - Персистентность: выживает при рестарте API/контейнера
 - Атомарные операции (LPUSH/RPOP)
-- Простая инспекция: `LRANGE funding_monitor:history_queue 0 -1`
+- Простая инспекция: `LRANGE arbitrage_copilot:history_queue 0 -1`
 - Встроенный TTL не нужен — задачи удаляются после обработки
 - Есть в docker-compose, не добавляет новые сервисы
 

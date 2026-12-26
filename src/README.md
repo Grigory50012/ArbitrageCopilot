@@ -1,6 +1,6 @@
-# FundingMonitor Backend
+# ArbitrageCopilot Backend
 
-Backend FundingMonitor: .NET 10, ASP.NET Core, EF Core, PostgreSQL.
+Backend ArbitrageCopilot: .NET 10, ASP.NET Core, EF Core, PostgreSQL.
 
 Этот README нужен как быстрый вход в backend-часть проекта. Подробная документация ведётся в `docs/` и Obsidian.
 
@@ -8,9 +8,9 @@ Backend FundingMonitor: .NET 10, ASP.NET Core, EF Core, PostgreSQL.
 
 ```bash
 dotnet restore
-dotnet build FundingMonitor.sln
-dotnet run --project src/FundingMonitor.DatabaseMigrator
-dotnet run --project src/FundingMonitor.ApiHost
+dotnet build ArbitrageCopilot.sln
+dotnet run --project src/ArbitrageCopilot.DatabaseMigrator
+dotnet run --project src/ArbitrageCopilot.ApiHost
 ```
 
 Инфраструктура для локального запуска:
@@ -30,9 +30,9 @@ API использует встроенный `Microsoft.AspNetCore.OpenApi`; и
 
 ## Проекты
 
-- `FundingMonitor.ApiHost` — единый composition root, HTTP pipeline и регистрация модулей.
-- `FundingMonitor.DatabaseMigrator` — отдельное применение миграций перед запуском API.
-- `FundingMonitor.SharedKernel` — общие примитивы без бизнес-логики.
+- `ArbitrageCopilot.ApiHost` — единый composition root, HTTP pipeline и регистрация модулей.
+- `ArbitrageCopilot.DatabaseMigrator` — отдельное применение миграций перед запуском API.
+- `ArbitrageCopilot.SharedKernel` — общие примитивы без бизнес-логики.
 - `Modules/ExchangeIntegration` — адаптеры бирж и нормализация.
 - `Modules/CurrentMarketData` — текущие ставки и их актуальность, котировки хранятся в памяти.
 - `Modules/HistoricalRates` — история выплат, схема `historical_rates`, цикл сбора с идемпотентным upsert и `HistoricalRates.Contracts` для других модулей.

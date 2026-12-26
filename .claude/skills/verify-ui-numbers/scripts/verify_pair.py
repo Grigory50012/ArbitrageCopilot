@@ -65,7 +65,7 @@ def db_payments(container: str, exchange: str, symbol: str, days: int) -> list[t
         f"AND \"FundingTime\" > now() - interval '{int(days)} days' ORDER BY \"FundingTime\""
     )
     out = subprocess.run(
-        ["docker", "exec", container, "psql", "-U", "postgres", "-d", "funding_monitor", "-At", "-F", "|", "-c", sql],
+        ["docker", "exec", container, "psql", "-U", "postgres", "-d", "arbitrage_copilot", "-At", "-F", "|", "-c", sql],
         capture_output=True, text=True, check=True,
     ).stdout
     rows = []
@@ -405,7 +405,7 @@ def main():
     parser.add_argument("long", nargs="?", help="Long exchange")
     parser.add_argument("--top", type=int, help="verify the N best pairs by aprSpread instead")
     parser.add_argument("--api", default="https://localhost:5001")
-    parser.add_argument("--container", default="funding_monitor_db")
+    parser.add_argument("--container", default="arbitrage_copilot_db")
     parser.add_argument("--verbose", action="store_true", help="list every check, not only mismatches")
     parser.add_argument("--json", action="store_true", help="print the full report as JSON")
     args = parser.parse_args()

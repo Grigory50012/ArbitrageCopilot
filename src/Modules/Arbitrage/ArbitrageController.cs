@@ -1,11 +1,11 @@
-using FundingMonitor.Arbitrage.GetArbitrageCoins;
-using FundingMonitor.Arbitrage.GetFundingArbitrage;
-using FundingMonitor.Arbitrage.GetFuturesArbitrage;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.Arbitrage.GetArbitrageCoins;
+using ArbitrageCopilot.Arbitrage.GetFundingArbitrage;
+using ArbitrageCopilot.Arbitrage.GetFuturesArbitrage;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace FundingMonitor.Arbitrage;
+namespace ArbitrageCopilot.Arbitrage;
 
 [ApiController]
 [Route("api/v1/Arbitrage")]

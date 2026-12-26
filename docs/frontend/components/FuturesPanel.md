@@ -5,8 +5,8 @@
 ## Реальная реализация
 
 ```text
-frontend/FundingMonitor.Web/src/features/arbitrage/FuturesPanel.tsx
-frontend/FundingMonitor.Web/src/features/arbitrage/RefreshControl.tsx
+frontend/ArbitrageCopilot.Web/src/features/arbitrage/FuturesPanel.tsx
+frontend/ArbitrageCopilot.Web/src/features/arbitrage/RefreshControl.tsx
 ```
 
 ## Props

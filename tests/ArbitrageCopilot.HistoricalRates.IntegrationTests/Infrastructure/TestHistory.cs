@@ -1,0 +1,14 @@
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.SharedKernel;
+
+namespace ArbitrageCopilot.HistoricalRates.IntegrationTests.Infrastructure;
+
+internal static class TestHistory
+{
+    public static HistoricalRatePoint BtcPoint => new(
+        ExchangeId.Parse("Binance"),
+        Symbol.Create("BTC-USDT"),
+        0.0001m,
+        new DateTimeOffset(2026, 9, 8, 8, 0, 0, TimeSpan.Zero),
+        new DateTimeOffset(2026, 9, 8, 12, 0, 0, TimeSpan.Zero));
+}

@@ -1,4 +1,4 @@
-namespace FundingMonitor.HistoricalRates.GetHistory;
+namespace ArbitrageCopilot.HistoricalRates.GetHistory;
 
 /// <param name="IsSpecial">
 /// A one-off rate for a corporate event of the underlying asset (a dividend on a Binance TradFi

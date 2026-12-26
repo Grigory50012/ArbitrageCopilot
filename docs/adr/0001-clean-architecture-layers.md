@@ -21,18 +21,18 @@
 
 ```
 src/
-├── FundingMonitor.Core          # Domain layer (нет внешних зависимостей)
+├── ArbitrageCopilot.Core          # Domain layer (нет внешних зависимостей)
 │   ├── Entities
 │   ├── Interfaces (Repositories, Services)
 │   └── Events
-├── FundingMonitor.Application   # Use Cases / Business Logic
+├── ArbitrageCopilot.Application   # Use Cases / Business Logic
 │   ├── Services
 │   └── BackgroundServices
-├── FundingMonitor.Infrastructure # External concerns
+├── ArbitrageCopilot.Infrastructure # External concerns
 │   ├── Data (EF Core, Repositories)
 │   ├── ExchangeClients (Binance, Bybit, OKX)
 │   └── Messaging (RabbitMQ)
-└── FundingMonitor.Api           # Presentation
+└── ArbitrageCopilot.Api           # Presentation
     ├── Controllers
     ├── DTOs
     └── Middleware

@@ -1,11 +1,11 @@
 using System.Diagnostics;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace FundingMonitor.CurrentMarketData.CollectCurrentMarketData;
+namespace ArbitrageCopilot.CurrentMarketData.CollectCurrentMarketData;
 
 /// <summary>
 /// Polls all exchanges on one shared tick so both legs of a pair come from the same moment.

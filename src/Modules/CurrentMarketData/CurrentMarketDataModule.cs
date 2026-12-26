@@ -1,13 +1,13 @@
-using FundingMonitor.CurrentMarketData.CheckHealth;
-using FundingMonitor.CurrentMarketData.CollectCurrentMarketData;
-using FundingMonitor.CurrentMarketData.Contracts;
-using FundingMonitor.CurrentMarketData.GetCurrentMarketData;
-using FundingMonitor.CurrentMarketData.GetOrderBook;
+using ArbitrageCopilot.CurrentMarketData.CheckHealth;
+using ArbitrageCopilot.CurrentMarketData.CollectCurrentMarketData;
+using ArbitrageCopilot.CurrentMarketData.Contracts;
+using ArbitrageCopilot.CurrentMarketData.GetCurrentMarketData;
+using ArbitrageCopilot.CurrentMarketData.GetOrderBook;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace FundingMonitor.CurrentMarketData;
+namespace ArbitrageCopilot.CurrentMarketData;
 
 public static class CurrentMarketDataModule
 {

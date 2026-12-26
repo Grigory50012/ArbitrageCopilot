@@ -1,8 +1,8 @@
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.Extensions.Logging;
 using OKX.Net.Clients;
 
-namespace FundingMonitor.ExchangeIntegration.Gateways;
+namespace ArbitrageCopilot.ExchangeIntegration.Gateways;
 
 internal sealed partial class OkxExchangeGateway : BaseExchangeGateway
 {

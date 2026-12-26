@@ -1,7 +1,7 @@
-using FundingMonitor.ExchangeIntegration.Contracts;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.ExchangeIntegration.Contracts;
+using ArbitrageCopilot.SharedKernel;
 
-namespace FundingMonitor.HistoricalRates;
+namespace ArbitrageCopilot.HistoricalRates;
 
 public sealed record HistoricalFundingRate(
     ExchangeId Exchange,

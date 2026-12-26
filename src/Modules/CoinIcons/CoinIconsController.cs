@@ -1,9 +1,9 @@
 using System.Text.RegularExpressions;
-using FundingMonitor.SharedKernel;
+using ArbitrageCopilot.SharedKernel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace FundingMonitor.CoinIcons;
+namespace ArbitrageCopilot.CoinIcons;
 
 /// <summary>Coin icons for the tables, from CoinMarketCap through a disk cache.</summary>
 [ApiController]

@@ -1,4 +1,4 @@
-namespace FundingMonitor.HistoricalRates.Persistence;
+namespace ArbitrageCopilot.HistoricalRates.Persistence;
 
 /// <summary>
 /// Grows whenever stored payments change, so a reader that keeps them in memory knows when to read them

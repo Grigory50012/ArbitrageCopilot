@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <DefaultItemExcludes>$(DefaultItemExcludes);ArbitrageCopilot.CurrentMarketData.Contracts/**</DefaultItemExcludes>
+    </PropertyGroup>
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="ArbitrageCopilot.CurrentMarketData.Contracts\ArbitrageCopilot.CurrentMarketData.Contracts.csproj"/>
+        <ProjectReference Include="..\ExchangeIntegration\ArbitrageCopilot.ExchangeIntegration.Contracts\ArbitrageCopilot.ExchangeIntegration.Contracts.csproj"/>
+        <ProjectReference Include="..\..\ArbitrageCopilot.SharedKernel\ArbitrageCopilot.SharedKernel.csproj"/>
+    </ItemGroup>
+</Project>

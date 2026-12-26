@@ -1,4 +1,4 @@
-namespace FundingMonitor.Arbitrage.GetFundingArbitrage;
+namespace ArbitrageCopilot.Arbitrage.GetFundingArbitrage;
 
 /// <summary>
 /// One funding arbitrage pair. Symbol is the coin; SymbolA/SymbolB are the exchange symbols, which may
