@@ -7,6 +7,7 @@ import { FuturesPanel } from "../../features/arbitrage/FuturesPanel";
 import { FavoritesToggle } from "../../features/arbitrage/FavoritesToggle";
 import { HiddenCoinsMenu } from "../../features/arbitrage/HiddenCoinsMenu";
 import { useVisibleRows } from "../../features/arbitrage/useCoinLists";
+import { ExchangeStatusButton } from "../../features/arbitrage/ExchangeStatusButton";
 import { ArbitrageLegend } from "../../features/arbitrage/ArbitrageLegend";
 import { ArbitrageTable } from "../../features/arbitrage/ArbitrageTable";
 import type { ArbitrageRow } from "../../features/arbitrage/arbitrageRowModel";
@@ -94,6 +95,7 @@ export function DashboardPage() {
                 setAutoRefresh={setArbitrageAutoRefresh}
                 paused={tableHovered}
               />
+              <ExchangeStatusButton />
               {/* The legend describes the funding table. */}
               {mode === "funding" && <ArbitrageLegend />}
             </div>

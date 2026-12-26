@@ -3,6 +3,7 @@ import type { components } from "../src/types/generated/api";
 type Schemas = components["schemas"];
 export type FundingRow = Schemas["FundingArbitrageDto"];
 export type FuturesRow = Schemas["FuturesArbitrageDto"];
+export type ExchangeStatus = Schemas["ExchangeStatusDto"];
 export type Position = Schemas["PositionDto"];
 export type SavePosition = Schemas["SavePositionRequest"];
 type Payment = Schemas["HistoricalFundingRateDto"];

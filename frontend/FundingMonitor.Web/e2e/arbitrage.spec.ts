@@ -82,3 +82,20 @@ test("a failing server gives a message, not an empty page", async ({ page, api }
   await expect(page.getByRole("alert")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("tab", { name: "Фандинг" })).toBeVisible();
 });
+
+test("the signal icon lists the exchanges and names the one that stopped answering", async ({ page, api }) => {
+  await page.goto("/");
+  const list = page.locator("#exchange-status");
+  await expect(list).toHaveCSS("opacity", "0");
+  await page.getByRole("button", { name: "Состояние бирж", exact: true }).hover();
+  await expect(list).toHaveCSS("opacity", "1");
+  await expect(list.getByText("работает")).toHaveCount(3);
+
+  api.exchangeStatuses = api.exchangeStatuses.map((status) => status.exchange === "Bybit"
+    ? { ...status, responding: false, lastSuccessOnUtc: "2026-12-26T10:27:00Z", errorCode: "Exchange.GeoRestricted" } : status);
+  await page.reload();
+  await page.getByRole("button", { name: "Состояние бирж, не отвечают: Bybit" }).hover();
+  await expect(list).toHaveCSS("opacity", "1");
+  await expect(list).toContainText("не отвечает");
+  await expect(list).toContainText("доступ заблокирован для региона, проверьте VPN · нет данных 3 мин");
+});

@@ -15,7 +15,15 @@ internal sealed class CurrentMarketDataStore(
     TimeProvider timeProvider,
     IOptions<CurrentDataCollectionOptions> options)
 {
+    /// <summary>
+    /// An exchange without a successful poll for longer than this is not responding: about ten polls in a row,
+    /// so a single failure is not reported. The dashboard marks a leg's quotes as old after the same time.
+    /// </summary>
+    internal static readonly TimeSpan NotRespondingAfter = TimeSpan.FromSeconds(30);
+
     private readonly ConcurrentDictionary<ExchangeId, IReadOnlyDictionary<Symbol, CurrentRateSnapshot>> _exchanges = new();
+    private readonly ConcurrentDictionary<ExchangeId, LastPoll> _lastPolls = new();
+    private readonly DateTimeOffset _startedOnUtc = timeProvider.GetUtcNow();
 
     /// <summary>
     /// Stores a successful snapshot of one exchange. A pair missing from it keeps its last quote
@@ -39,6 +47,28 @@ internal sealed class CurrentMarketDataStore(
             if (quote.Exchange == exchange)
                 quotes[quote.Symbol] = quote;
         _exchanges[exchange] = quotes;
+        _lastPolls[exchange] = new LastPoll(timeProvider.GetUtcNow(), null);
+    }
+
+    /// <summary>Remembers why the exchange's last poll failed; the next successful snapshot clears it.</summary>
+    public void RecordFailure(ExchangeId exchange, string? errorCode) =>
+        _lastPolls[exchange] = new LastPoll(_lastPolls.GetValueOrDefault(exchange)?.SucceededOnUtc, errorCode);
+
+    /// <summary>
+    /// State of every supported exchange. It depends on the time of the last success, not on the number of
+    /// failures, so a poll that hangs is noticed too. Before the first success the time counts from the start.
+    /// </summary>
+    public IReadOnlyList<ExchangeStatus> GetStatuses()
+    {
+        var now = timeProvider.GetUtcNow();
+        return ExchangeId.Supported
+            .Select(exchange =>
+            {
+                var last = _lastPolls.GetValueOrDefault(exchange);
+                var responding = now - (last?.SucceededOnUtc ?? _startedOnUtc) <= NotRespondingAfter;
+                return new ExchangeStatus(exchange, responding, last?.SucceededOnUtc, last?.ErrorCode);
+            })
+            .ToArray();
     }
 
     /// <summary>
@@ -68,4 +98,10 @@ internal sealed class CurrentMarketDataStore(
 
     private DateTimeOffset Cutoff() =>
         timeProvider.GetUtcNow().AddMinutes(-options.Value.DeactivateMissingAfterMinutes);
+
+    private sealed record LastPoll(DateTimeOffset? SucceededOnUtc, string? ErrorCode);
 }
+
+/// <summary><paramref name="ErrorCode"/> is the last failure since the last success, if any.</summary>
+internal sealed record ExchangeStatus(
+    ExchangeId Exchange, bool Responding, DateTimeOffset? LastSuccessOnUtc, string? ErrorCode);

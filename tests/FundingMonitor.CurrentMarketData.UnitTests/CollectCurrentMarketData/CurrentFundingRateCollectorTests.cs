@@ -54,6 +54,7 @@ public sealed class CurrentFundingRateCollectorTests
         await collector.CollectAsync(ExchangeId.Parse("Bybit"), TestContext.Current.CancellationToken);
 
         Assert.Empty(store.GetFresh());
+        Assert.Contains(store.GetStatuses(), status => status.ErrorCode == "Exchange.Timeout");
     }
 
     [Fact]
@@ -96,6 +97,7 @@ public sealed class CurrentFundingRateCollectorTests
         Assert.Equal(0, await collector.CollectAsync(ExchangeId.Parse("OKX"), TestContext.Current.CancellationToken));
 
         Assert.False(store.HasReceivedQuotes);
+        Assert.Contains(store.GetStatuses(), status => status.ErrorCode == "Exchange.NoRates");
     }
 
     private static CurrentMarketDataStore CreateStore() =>

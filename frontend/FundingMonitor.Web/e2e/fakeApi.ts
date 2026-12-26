@@ -1,5 +1,5 @@
 import { test as base, expect, type Page, type Route } from "@playwright/test";
-import { FUNDING_ROWS, FUTURES_ROWS, NOW, fundingRow, history, orderBook, type Position, type SavePosition } from "./marketData";
+import { FUNDING_ROWS, FUTURES_ROWS, NOW, fundingRow, history, orderBook, type ExchangeStatus, type Position, type SavePosition } from "./marketData";
 
 /**
  * The backend of a test, in memory. No request leaves the browser: an address it does not know fails the
@@ -7,6 +7,8 @@ import { FUNDING_ROWS, FUTURES_ROWS, NOW, fundingRow, history, orderBook, type P
  */
 export class FakeApi {
   positions: Position[] = [];
+  exchangeStatuses: ExchangeStatus[] = ["Binance", "Bybit", "OKX"].map((exchange) =>
+    ({ exchange, responding: true, lastSuccessOnUtc: NOW.toISOString(), errorCode: null }));
   /** Requests that change data, in order: "POST /Positions/…/close". */
   readonly changes: string[] = [];
   readonly saved: SavePosition[] = [];
@@ -46,6 +48,8 @@ export class FakeApi {
         return route.fulfill({ json: FUTURES_ROWS });
       case "GET /Arbitrage/coins":
         return route.fulfill({ json: ["ETH-USDT", "PEPE-USDT"] });
+      case "GET /ExchangeStatus":
+        return route.fulfill({ json: this.exchangeStatuses });
       case "GET /OrderBook":
         return route.fulfill({ json: orderBook(query.get("exchange")!, query.get("symbol")!) });
       case "GET /History":

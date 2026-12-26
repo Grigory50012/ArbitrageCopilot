@@ -67,6 +67,7 @@
 ```text
 DashboardPage -> useDashboardData -> useArbitrageRates / useCoins (список монет)
               -> FuturesPanel -> useFuturesArbitrage
+              -> ExchangeStatusButton (/ExchangeStatus)
 PairPage      -> usePairAnalysis -> useArbitrageRates (все пары монеты) / useFuturesArbitrage (вкладка «Фьючерсы») / usePairHistory -> useHistoryRates
 PositionsPage -> useOpenPositions / usePositionRows (строка пары в направлении позиции) / usePositionMutations
 PositionPage  -> usePosition / usePositionRows / usePairHistory -> useHistoryRates

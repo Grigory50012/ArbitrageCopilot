@@ -22,11 +22,13 @@ internal sealed class CurrentFundingRateCollector(
         {
             logger.LogDebug("[{Exchange}] Current-rate collection failed: {ErrorCode}",
                 exchange.Value, response.Error?.Code);
+            store.RecordFailure(exchange, response.Error?.Code);
             return 0;
         }
         if (current.Rates.Count == 0)
         {
             logger.LogWarning("[{Exchange}] The exchange returned no usable rates", exchange.Value);
+            store.RecordFailure(exchange, "Exchange.NoRates");
             return 0;
         }
 

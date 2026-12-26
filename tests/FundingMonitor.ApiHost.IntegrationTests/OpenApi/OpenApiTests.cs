@@ -23,6 +23,7 @@ public sealed class OpenApiTests(OfflineApiFactory factory) : IClassFixture<Offl
                 "get /api/v1/Arbitrage/funding/pair",
                 "get /api/v1/Arbitrage/futures",
                 "get /api/v1/Coins/{coin}/icon",
+                "get /api/v1/ExchangeStatus",
                 "get /api/v1/History",
                 "get /api/v1/OrderBook",
                 "get /api/v1/Positions",

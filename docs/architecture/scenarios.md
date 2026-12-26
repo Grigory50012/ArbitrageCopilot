@@ -30,7 +30,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    UI[React frontend] -->|GET OrderBook| CR[CurrentMarketData]
+    UI[React frontend] -->|GET OrderBook, ExchangeStatus| CR[CurrentMarketData]
     UI -->|GET History| HR[HistoricalRates]
     UI -->|GET Arbitrage/funding| AR[Arbitrage / GetFundingArbitrage]
     UI -->|GET Arbitrage/futures| AF[Arbitrage / GetFuturesArbitrage]

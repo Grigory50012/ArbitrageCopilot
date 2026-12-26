@@ -15,6 +15,8 @@ flowchart LR
     C -->|снимок биржи| S
     UI[Терминалы на страницах пары и позиции] -->|GET /api/v1/OrderBook| OB[GetOrderBook]
     OB -->|IExchangeOrderBookModule| EI
+    DB[Главная страница] -->|GET /api/v1/ExchangeStatus| ES[GetExchangeStatus]
+    ES --> S
 ```
 
 | Каталог или файл | Главное содержимое |
@@ -22,10 +24,11 @@ flowchart LR
 | `GetCurrentMarketData` | Чтение ставок через `ICurrentMarketDataModule` |
 | `CollectCurrentMarketData` | Независимые циклы опроса, сборщик и настройки |
 | `GetOrderBook` | `GET /api/v1/OrderBook`, кэш стакана на секунду |
+| `GetExchangeStatus` | `GET /api/v1/ExchangeStatus`: отвечает ли каждая биржа и причина сбоя |
 | `CheckHealth` | Проверка `current-quotes` для `/health` |
-| `CurrentMarketDataStore` | Хранилище последних котировок в памяти, общее для обоих срезов |
+| `CurrentMarketDataStore` | Хранилище последних котировок и итога последнего опроса каждой биржи в памяти, общее для срезов |
 
-Три среза находятся в одном проекте `FundingMonitor.CurrentMarketData`; его подключает только `ApiHost`. Отдельный `CurrentMarketData.Contracts` содержит интерфейс чтения для `Arbitrage` и `HistoricalRates`. Сборщик получает котировки, а `GetOrderBook` — стакан через `ExchangeIntegration.Contracts`.
+Срезы находятся в одном проекте `FundingMonitor.CurrentMarketData`; его подключает только `ApiHost`. Отдельный `CurrentMarketData.Contracts` содержит интерфейс чтения для `Arbitrage` и `HistoricalRates`. Сборщик получает котировки, а `GetOrderBook` — стакан через `ExchangeIntegration.Contracts`.
 
 ## Периодический сбор CollectCurrentMarketData
 
@@ -84,11 +87,20 @@ sequenceDiagram
 
 Стакан не собирается в фоне и не хранится: его читают с биржи, только когда запрашивает страница пары или позиции (терминал развёрнут, вкладка видна, раз в 2 секунды). `OrderBookCache` держит ответ 1 секунду по паре (биржа, символ), и одновременные запросы ждут один запрос к бирже, поэтому несколько открытых вкладок не умножают нагрузку. Запрос к бирже не зависит от отмены одного клиента и ограничен 10 секундами; по их истечении ответ — `502` с кодом `Exchange.Timeout`.
 
+## Состояние бирж
+
+`GET /api/v1/ExchangeStatus` отдаёт по записи на каждую поддерживаемую биржу (`ExchangeStatusDto`): `responding`, время последнего успешного опроса `lastSuccessOnUtc` и код последнего сбоя после него `errorCode`. По нему главная страница показывает список бирж под значком сигнала.
+
+Биржа не отвечает, если успешного опроса не было больше 30 секунд (`CurrentMarketDataStore.NotRespondingAfter`) — это около десяти опросов подряд, поэтому единичный сбой не заметен. Тот же порог у знака «⚠» у ноги в таблице (`STALE_AFTER_MS`); меняйте их вместе. Считается время, а не число ошибок: так виден и опрос, который завис и ошибки не вернул (`errorCode` тогда пуст). Пока первых котировок не было, время идёт от запуска. Первый же успешный опрос возвращает `responding` и стирает код. Ответ без единой ставки — сбой с кодом `Exchange.NoRates`, остальные коды даёт [ExchangeIntegration](exchange-integration.md).
+
+`/health` отвечает на другой вопрос — остались ли у биржи свежие котировки, — поэтому замечает сбой позже, через `DeactivateMissingAfterMinutes`.
+
 ## Основные файлы и проверки
 
 - [Циклы сбора](../../../src/Modules/CurrentMarketData/CollectCurrentMarketData/CurrentCollectionBackgroundService.cs) и [сборщик](../../../src/Modules/CurrentMarketData/CollectCurrentMarketData/CurrentFundingRateCollector.cs)
 - [Хранилище котировок](../../../src/Modules/CurrentMarketData/CurrentMarketDataStore.cs)
 - [Проверка `/health` по котировкам](../../../src/Modules/CurrentMarketData/CheckHealth/CurrentQuotesHealthCheck.cs) (`current-quotes`): `Degraded`, пока нет первых котировок или у одной из бирж нет свежих; `Unhealthy`, когда свежих нет ни у одной
+- [Эндпоинт состояния бирж](../../../src/Modules/CurrentMarketData/GetExchangeStatus/ExchangeStatusController.cs) и [проверки состояния](../../../tests/FundingMonitor.CurrentMarketData.UnitTests/ExchangeStatusTests.cs)
 - [Формула APR](../../../src/FundingMonitor.SharedKernel/FundingApr.cs)
 - [Реализация межмодульного контракта](../../../src/Modules/CurrentMarketData/GetCurrentMarketData/CurrentMarketDataReader.cs)
 - [Эндпоинт стакана](../../../src/Modules/CurrentMarketData/GetOrderBook/OrderBookController.cs) и [кэш на секунду](../../../src/Modules/CurrentMarketData/GetOrderBook/OrderBookCache.cs), [проверки кэша](../../../tests/FundingMonitor.CurrentMarketData.UnitTests/GetOrderBook/OrderBookCacheTests.cs)

@@ -37,6 +37,7 @@
 | --- | --- | --- |
 | GET | `/api/v1/History` | `symbol`, `exchanges?`, `from?` |
 | GET | `/api/v1/OrderBook` | `exchange`, `symbol` |
+| GET | `/api/v1/ExchangeStatus` | none |
 | GET | `/api/v1/Arbitrage/funding` | `symbol?`, `exchanges?`, `minAprPercent?`, `maxAdversePriceSpreadPercent?`, `sameFundingIntervalOnly?`, `minVolume24hUsd?`, `assetType?` |
 | GET | `/api/v1/Arbitrage/futures` | `symbol?`, `exchanges?`, `minPriceSpreadPercent?`, `maxAdverseAprPercent?`, `minVolume24hUsd?`, `assetType?` |
 | GET | `/api/v1/Arbitrage/coins` | none |
