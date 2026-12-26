@@ -142,14 +142,11 @@
   --tg-text-tertiary: #808080;
   --tg-hint: #676767;
   --tg-link: #0088CC;
-  --tg-link-visited: #0088CC;
   --tg-button: #0088CC;
   /* The one attention colour: "you turned on or chose this" (active filter, sort, selected pair, checked item, focus).
      View/period switches stay neutral; green/red are only for money and risk. */
   --accent: #0088CC;
-  --tg-button-text: #FFFFFF;
   --tg-border: #2F2F2F;
-  --tg-overlay: #000000cc;
   
   /* Semantic colors */
   --tg-positive: #4C9A2A;
