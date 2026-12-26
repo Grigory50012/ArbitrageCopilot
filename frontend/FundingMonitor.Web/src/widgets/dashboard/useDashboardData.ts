@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { STORAGE_KEYS } from "../../config/storageKeys";
 import { useArbitrageRates } from "../../features/arbitrage/useArbitrageRates";
 import { useCoins } from "../../features/arbitrage/useCoins";
-import { assetTypeParam, toAssetFilter, type NumericFilterSpec } from "../../features/filters/filtersModel";
+import { assetTypeParam, DEFAULT_MIN_VOLUME, toAssetFilter, type NumericFilterSpec } from "../../features/filters/filtersModel";
 import { usePersistedFilters } from "../../features/filters/usePersistedFilters";
 import type { ExchangeType } from "../../types";
 import { startDashboardRefresh } from "./dashboardRefresh";
@@ -13,7 +13,7 @@ export const EMPTY_ARBITRAGE_FILTERS = {
   symbol: "",
   minAprPercent: "",
   maxAdversePriceSpreadPercent: "",
-  minVolume24hUsd: "",
+  minVolume24hUsd: DEFAULT_MIN_VOLUME,
   sameFundingIntervalOnly: false,
   assetType: "all" as string,
   favoritesOnly: false,

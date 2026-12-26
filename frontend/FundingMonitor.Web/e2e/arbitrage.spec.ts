@@ -99,3 +99,22 @@ test("the signal icon lists the exchanges and names the one that stopped answeri
   await expect(list).toContainText("не отвечает");
   await expect(list).toContainText("доступ заблокирован для региона, проверьте VPN · нет данных 3 мин");
 });
+
+test("the volume filter starts at $100K on both tabs, can be cleared and comes back with a reset", async ({ page, api }) => {
+  await page.goto("/?tab=futures");
+  const volume = page.getByRole("textbox", { name: "Минимальный объём торгов" });
+  await expect(volume).toHaveValue("100K");
+
+  await page.goto("/");
+  await expect(volume).toHaveValue("100K");
+  await expect(page.locator(pair)).toHaveCount(2);
+  expect(api.fundingQueries.at(-1)).toContain("minVolume24hUsd=100000");
+  await expect(page.getByRole("button", { name: "Сбросить" })).toHaveCount(0);
+
+  await volume.fill("");
+  await expect.poll(() => api.fundingQueries.at(-1)).not.toContain("minVolume24hUsd");
+  await page.reload();
+  await expect(volume).toHaveValue("");
+  await page.getByRole("button", { name: "Сбросить" }).click();
+  await expect(volume).toHaveValue("100K");
+});

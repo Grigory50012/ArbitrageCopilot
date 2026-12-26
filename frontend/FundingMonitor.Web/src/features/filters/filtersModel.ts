@@ -1,6 +1,12 @@
 /** Filter values as typed and saved: text for numbers, so a half-typed "0," survives a reload. */
 export type FilterValues = Record<string, string | boolean | readonly string[]>;
 
+/**
+ * Default «Объём от» of both arbitrage tabs, as typed in the field: below it even a small position moves
+ * the price, and the table shows the volume in red (VERY_LOW_VOLUME_USD).
+ */
+export const DEFAULT_MIN_VOLUME = "100K";
+
 export type NumericUnit = "%" | "$";
 
 /** What a pair tracks, as the API names it; "all" means no filter. */

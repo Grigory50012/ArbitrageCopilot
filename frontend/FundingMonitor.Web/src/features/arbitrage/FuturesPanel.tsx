@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { STORAGE_KEYS } from "../../config/storageKeys";
 import type { ExchangeType } from "../../types";
 import { FilterBar } from "../filters/FilterBar";
-import { assetTypeParam, toAssetFilter, type NumericFilterSpec } from "../filters/filtersModel";
+import { assetTypeParam, DEFAULT_MIN_VOLUME, toAssetFilter, type NumericFilterSpec } from "../filters/filtersModel";
 import { usePersistedFilters } from "../filters/usePersistedFilters";
 import { ArbitrageTable } from "./ArbitrageTable";
 import { FavoritesToggle } from "./FavoritesToggle";
@@ -14,7 +14,7 @@ import { ErrorBanner } from "../../shared/ui/ErrorBanner";
 import type { ArbitrageRow } from "./arbitrageRowModel";
 import { useFuturesArbitrage } from "./useFuturesArbitrage";
 
-const DEFAULT_FILTERS = { symbol: "", exchanges: [] as ExchangeType[], minPriceSpreadPercent: "", maxAdverseAprPercent: "", minVolume24hUsd: "",
+const DEFAULT_FILTERS = { symbol: "", exchanges: [] as ExchangeType[], minPriceSpreadPercent: "", maxAdverseAprPercent: "", minVolume24hUsd: DEFAULT_MIN_VOLUME,
   assetType: "all" as string, favoritesOnly: false };
 type NumericKey = "minPriceSpreadPercent" | "maxAdverseAprPercent" | "minVolume24hUsd";
 const NUMERIC_FILTERS: NumericFilterSpec<NumericKey>[] = [

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isSavedFilters, withDefaults, filtersChanged, parseNumericFilters, ASSET_FILTER_OPTIONS, toAssetFilter, assetTypeParam } from "../../../src/features/filters/filtersModel.ts";
+import { isSavedFilters, withDefaults, filtersChanged, parseNumericFilters, ASSET_FILTER_OPTIONS, toAssetFilter, assetTypeParam, DEFAULT_MIN_VOLUME } from "../../../src/features/filters/filtersModel.ts";
 import { parseNumeric } from "../../../src/features/filters/numericUnits.ts";
+import { VERY_LOW_VOLUME_USD } from "../../../src/features/arbitrage/arbitrageTableModel.ts";
 
 const defaults = { symbol: "", exchanges: [], minAprPercent: "", sameFundingIntervalOnly: false };
 
@@ -45,4 +46,11 @@ test("asset type set away from all counts as a filter for «Сбросить»; 
   const withAsset = { ...defaults, assetType: "all" };
   assert.equal(filtersChanged({ ...withAsset, assetType: "stock" }, withAsset), true);
   assert.equal(filtersChanged(withDefaults({ symbol: "" }, withAsset), withAsset), false);
+});
+
+test("the default volume is the one the table marks red below; a cleared field stays cleared", () => {
+  assert.equal(parseNumeric("$", DEFAULT_MIN_VOLUME), VERY_LOW_VOLUME_USD);
+  const withVolume = { ...defaults, minVolume24hUsd: DEFAULT_MIN_VOLUME };
+  assert.equal(withDefaults({ minVolume24hUsd: "" }, withVolume).minVolume24hUsd, "");
+  assert.equal(filtersChanged({ ...withVolume, minVolume24hUsd: "" }, withVolume), true);
 });
