@@ -128,7 +128,8 @@ public sealed class BinanceExchangeGatewayTests
 
     [Theory]
     [InlineData(HttpStatusCode.Unauthorized, "{\"code\":-2015,\"msg\":\"Invalid API-key\"}", "Exchange.Authentication")]
-    [InlineData(HttpStatusCode.Forbidden, "{\"code\":0,\"msg\":\"Service unavailable from a restricted location\"}", "Exchange.GeoRestricted")]
+    // The body of a real block, 26.12.2026.
+    [InlineData(HttpStatusCode.UnavailableForLegalReasons, "{\"code\":0,\"msg\":\"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"}", "Exchange.GeoRestricted")]
     public async Task GetHistoricalRatesAsync_HttpFailure_ReturnsStableCode(
         HttpStatusCode status, string payload, string expectedCode)
     {

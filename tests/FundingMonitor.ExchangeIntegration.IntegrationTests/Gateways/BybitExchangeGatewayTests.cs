@@ -177,8 +177,10 @@ public sealed class BybitExchangeGatewayTests
     }
 
     [Theory]
-    [InlineData(200, "{error:The Amazon CloudFront distribution is configured to block access from your country}", "Exchange.GeoRestricted")]
-    [InlineData(403, "{error:The Amazon CloudFront distribution is configured to block access from your country}", "Exchange.GeoRestricted")]
+    // The body of a real block, 26.12.2026. The SDK quotes it in its error only for a failed HTTP status; a block with
+    // HTTP 200 has never been seen and would be an invalid response.
+    [InlineData(403, "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}\n", "Exchange.GeoRestricted")]
+    [InlineData(200, "{error:The Amazon CloudFront distribution is configured to block access from your country}", "Exchange.InvalidResponse")]
     [InlineData(403, "Access denied", "Exchange.AccessDenied")]
     [InlineData(403, "access too frequent", "Exchange.RateLimited")]
     [InlineData(200, "{\"retCode\":10006,\"retMsg\":\"Limit reached\",\"result\":{}}", "Exchange.RateLimited")]
@@ -246,8 +248,7 @@ public sealed class BybitExchangeGatewayTests
             Options.Create(new BybitRestOptions
             {
                 Environment = environment,
-                RateLimiterEnabled = false,
-                OutputOriginalData = true
+                RateLimiterEnabled = false
             }));
 
         return new BybitExchangeGateway(

@@ -37,6 +37,10 @@ V5 API, категория `linear`, SDK Bybit.Net 7.8.0. Как это испо
 - `GET /v5/market/orderbook` для `linear` — до 1000 уровней на сторону; цена запроса не зависит от глубины.
 - На неизвестный символ стакан и история отвечают HTTP 200 и кодом 10001 `params error: Symbol Invalid` (проверено 26.12, NOPEXUSDT).
 
+## Блокировка региона
+
+Без VPN все запросы получают HTTP 403 от CloudFront, `Content-Type: application/json`, но тело — не JSON (ключ без кавычек): `{ error:The Amazon CloudFront distribution is configured to block access from your country }`. SDK сообщает `DeserializationFailed` и приводит тело в тексте ошибки, по нему код и узнаёт блокировку (`Exchange.GeoRestricted`). Проверено 26.12 на `tickers` и `funding/history`.
+
 ## Цены TradFi
 
 - Цена акций может долго отличаться от индекса перед событием базового актива: EWY 14–15.12 на 3–12% ниже индекса при ставке −2,5% — рынок закладывал дивиденд, который Binance позже списал разовой ставкой.

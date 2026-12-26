@@ -40,7 +40,7 @@ internal sealed record ExchangeFailure(string Code, HttpStatusCode? StatusCode, 
     }
 
     /// <summary>Whether a response or message says that access is blocked for the country.</summary>
-    public static bool IsGeoBlock(string text) => Contains(
+    private static bool IsGeoBlock(string text) => Contains(
         text,
         "restricted location",
         "block access from your country",

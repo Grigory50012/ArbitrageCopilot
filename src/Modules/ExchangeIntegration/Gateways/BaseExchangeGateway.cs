@@ -66,9 +66,6 @@ internal abstract partial class BaseExchangeGateway : IExchangeGateway
     {
         if (result.Success) return;
         var message = result.Error?.Message ?? "Unknown upstream error";
-        // Use the captured response only to identify a known CDN denial; never log the body.
-        if (ExchangeFailure.IsGeoBlock(result.OriginalData ?? ""))
-            message = "CloudFront or exchange blocked access from your country";
         throw new ExchangeGatewayFailureException(message, result.Error?.ErrorCode, result.Error?.Exception)
         {
             StatusCode = result.ResponseStatusCode,

@@ -54,7 +54,6 @@ public static class ExchangeIntegrationModule
         options.HttpVersion = new Version(2, 0);
         options.HttpKeepAliveInterval = TimeSpan.FromSeconds(15);
         options.RateLimiterEnabled = true;
-        options.OutputOriginalData = true;
         options.CachingEnabled = false;
         return Options.Create(options);
     }
